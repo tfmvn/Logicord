@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://logicord.tfm4n.me/schemas/node-definition.json",
+  "title": "Logicord NodeDefinition",
+  "description": "Schema for an immutable node definition. Node definitions are pure data templates for node instances. They are contributed by core or plugins and define the structure of a node type — its ports, properties, and metadata. They NEVER contain implementation logic or runtime references.",
+  "type": "object",
+  "required": ["id", "version", "metadata", "ports", "properties"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Immutable unique identifier for this node definition. The runtime maps this ID to a Python executor internally. Never changes across versions.",
+      "pattern": "^[a-z0-9_]+:[a-z0-9_\\.-]+$",
+      "examples": ["discord:send_message", "core:if", "math:add"]
+    },
+    "version": {
+      "type": "string",
+      "description": "Version of this node definition using semantic versioning. When the definition changes (breaking), this must be incremented.",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$",
+      "examples": ["1.0.0"]
+    },
+    "metadata": {
+      "type": "object",
+      "description": "All UI and documentation-related metadata for this node.",
+      "required": ["title", "category"],
+      "properties": {
+        "title": {
+          "type": "string",
+          "description": "Human-readable display name of the node.",
+          "minLength": 1,
+          "maxLength": 60,
+          "examples": ["Send Message", "If Condition", "Add Numbers"]
+        },
+        "category": {
+          "type": "string",
+          "description": "Category for grouping in the node palette.",
+          "examples": ["Discord", "Logic", "Math", "String"]
+        },
+        "description": {
+          "type": "string",
+          "description": "Detailed description of what this node does. Shown in tooltips and documentation."
+        },
+        "icon": {
+          "type": "string",
+          "description": "Icon name or path for display in the node palette and graph."
+        },
+        "color": {
+          "type": "string",
+          "description": "Optional color associated with this node (for UI theming).",
+          "examples": ["#00aaff"]
+        },
+        "tags": {
+          "type": "array",
+          "description": "Tags for filtering and search.",
+          "items": { "type": "string", "maxLength": 50 },
+          "examples": [["chat", "message", "text"]]
+        },
+        "searchKeywords": {
+          "type": "array",
+          "description": "Additional search terms to help users find this node in the palette search.",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "ports": {
+      "type": "array",
+      "description": "List of port definitions for this node.",
+      "items": { "$ref": "port.schema.json" }
+    },
+    "properties": {
+      "type": "array",
+      "description": "List of property/field definitions for configuration.",
+      "items": { "$ref": "property.schema.json" }
+    },
+    "supportedContexts": {
+      "type": "array",
+      "description": "List of runtime context types where this node is available.",
+      "items": { "type": "string" },
+      "examples": [["guild", "dm", "slash_command"]]
+    }
+  }
+}

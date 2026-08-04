@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://logicord.tfm4n.me/schemas/port.json",
+  "title": "Logicord Port",
+  "description": "Schema for a port on a node definition. Ports are connection endpoints. Two types: Execution ports (control flow) and Data ports (value flow).",
+  "oneOf": [
+    { "$ref": "#/$defs/executionPort" },
+    { "$ref": "#/$defs/dataPort" }
+  ],
+  "$defs": {
+    "basePort": {
+      "type": "object",
+      "required": ["id", "direction", "type"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique port identifier within the node.",
+          "pattern": "^[a-z0-9_]+$"
+        },
+        "direction": {
+          "type": "string",
+          "description": "Direction of flow through this port.",
+          "enum": ["input", "output"]
+        },
+        "type": {
+          "type": "string",
+          "description": "Port type: 'execution' for control flow, 'data' for values.",
+          "enum": ["execution", "data"]
+        },
+        "label": {
+          "type": "string",
+          "description": "Optional human-readable label shown on the port.",
+          "maxLength": 50
+        },
+        "hidden": {
+          "type": "boolean",
+          "description": "Whether this port is hidden in the editor UI (for internal/control ports).",
+          "default": false
+        },
+        "multipleConnections": {
+          "type": "boolean",
+          "description": "Whether multiple connections can attach to this input port.",
+          "default": false
+        }
+      }
+    },
+    "executionPort": {
+      "type": "object",
+      "description": "An execution (control-flow) port. No data type; carries the flow of execution between nodes.",
+      "allOf": [
+        { "$ref": "#/$defs/basePort" },
+        {
+          "properties": {
+            "type": { "const": "execution" }
+          }
+        }
+      ]
+    },
+    "dataPort": {
+      "type": "object",
+      "description": "A data port. Carries typed values between nodes.",
+      "allOf": [
+        { "$ref": "#/$defs/basePort" },
+        {
+          "properties": {
+            "type": { "const": "data" },
+            "dataType": {
+              "type": "string",
+              "description": "Type of data this port accepts/provides.",
+              "examples": ["String", "Integer", "Channel", "Message"]
+            }
+          },
+          "required": ["dataType"]
+        }
+      ]
+    }
+  }
+}

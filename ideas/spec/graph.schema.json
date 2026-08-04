@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://logicord.tfm4n.me/schemas/graph.json",
+  "title": "Logicord Graph",
+  "description": "Schema for the visual programming graph. Contains nodes, connections, comments, groups, and editor viewport. Consumers: Editor (UI), Runtime (execution).",
+  "type": "object",
+  "required": ["nodes", "connections"],
+  "properties": {
+    "nodes": {
+      "type": "array",
+      "description": "List of all node instances in the graph.",
+      "items": { "$ref": "node-instance.schema.json" }
+    },
+    "connections": {
+      "type": "array",
+      "description": "List of all connections between node ports.",
+      "items": { "$ref": "connection.schema.json" }
+    },
+    "comments": {
+      "type": "array",
+      "description": "Free-floating text comments on the canvas. Owner: Editor.",
+      "items": {
+        "type": "object",
+        "required": ["id", "text", "position"],
+        "properties": {
+          "id": { "type": "string" },
+          "text": { "type": "string" },
+          "position": {
+            "type": "object",
+            "required": ["x", "y"],
+            "properties": { "x": { "type": "number" }, "y": { "type": "number" } }
+          },
+          "width": { "type": "number", "default": 200 },
+          "height": { "type": "number", "default": 100 }
+        }
+      }
+    },
+    "groups": {
+      "type": "array",
+      "description": "Node groups (collapsed frames). Owner: Editor.",
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "nodeIds"],
+        "properties": {
+          "id": { "type": "string" },
+          "title": { "type": "string" },
+          "nodeIds": { "type": "array", "items": { "type": "string" } },
+          "position": {
+            "type": "object",
+            "properties": { "x": { "type": "number" }, "y": { "type": "number" } }
+          },
+          "width": { "type": "number", "default": 400 },
+          "height": { "type": "number", "default": 300 },
+          "collapsed": { "type": "boolean", "default": false }
+        }
+      }
+    },
+    "viewport": {
+      "type": "object",
+      "description": "Editor viewport state. Owner: Editor.",
+      "properties": {
+        "x": { "type": "number", "default": 0 },
+        "y": { "type": "number", "default": 0 },
+        "zoom": { "type": "number", "default": 1, "minimum": 0.1, "maximum": 5 }
+      }
+    },
+    "metadata": {
+      "type": "object",
+      "description": "Graph metadata. Owner: Editor, Runtime.",
+      "properties": {
+        "description": { "type": "string" },
+        "entryPoints": {
+          "type": "array",
+          "description": "Node IDs that serve as execution entry points.",
+          "items": { "type": "string" }
+        }
+      }
+    }
+  }
+}

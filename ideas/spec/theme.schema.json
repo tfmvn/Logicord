@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://logicord.tfm4n.me/schemas/theme.json",
+  "title": "Logicord Theme",
+  "description": "Schema for editor themes. Defines colors, fonts, icons, and node visual styles. Themes can be provided by core or plugins.",
+  "type": "object",
+  "required": ["name", "colors"],
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Theme name (e.g., 'dark', 'light').",
+      "examples": ["dark", "light", "solarized"]
+    },
+    "displayName": {
+      "type": "string",
+      "description": "Human-readable display name.",
+      "examples": ["Dark Mode", "Light Mode"]
+    },
+    "type": {
+      "type": "string",
+      "description": "Theme type: 'light' or 'dark' (affects default text contrast).",
+      "enum": ["light", "dark"],
+      "default": "dark"
+    },
+    "colors": {
+      "type": "object",
+      "description": "Color palette for all UI elements.",
+      "required": ["background", "text", "primary"],
+      "properties": {
+        "background": { "type": "string", "description": "Canvas/canvas background color.", "examples": ["#1a1a2e"] },
+        "text": { "type": "string", "description": "Primary text color.", "examples": ["#e0e0e0"] },
+        "primary": { "type": "string", "description": "Primary accent color.", "examples": ["#00aaff"] },
+        "secondary": { "type": "string", "description": "Secondary accent color." },
+        "nodeBackground": { "type": "string", "description": "Default node background color.", "examples": ["#2a2a3e"] },
+        "nodeBorder": { "type": "string", "description": "Default node border color.", "examples": ["#3a3a5a"] },
+        "nodeText": { "type": "string", "description": "Node label text color.", "examples": ["#ffffff"] },
+        "executionFlow": { "type": "string", "description": "Color for execution flow lines.", "examples": ["#ffaa00"] },
+        "dataFlow": { "type": "string", "description": "Color for data flow lines.", "examples": ["#00ff88"] },
+        "connectionValid": { "type": "string", "description": "Valid connection line color.", "examples": ["#00ff88"] },
+        "connectionInvalid": { "type": "string", "description": "Invalid connection line color.", "examples": ["#ff4444"] },
+        "commentBackground": { "type": "string", "description": "Comment box background." },
+        "commentBorder": { "type": "string", "description": "Comment box border." },
+        "groupFrame": { "type": "string", "description": "Group frame color." },
+        "grid": { "type": "string", "description": "Grid line color." },
+        "selection": { "type": "string", "description": "Selection highlight color." },
+        "error": { "type": "string", "description": "Error state color.", "examples": ["#ff4444"] },
+        "warning": { "type": "string", "description": "Warning state color.", "examples": ["#ffaa00"] },
+        "success": { "type": "string", "description": "Success state color.", "examples": ["#00ff88"] },
+        "disabled": { "type": "string", "description": "Disabled node color.", "examples": ["#666666"] }
+      }
+    },
+    "fonts": {
+      "type": "object",
+      "description": "Font configuration.",
+      "properties": {
+        "primary": { "type": "string", "description": "Primary font family.", "examples": ["Inter, sans-serif"] },
+        "monospace": { "type": "string", "description": "Monospace font family for code.", "examples": ["Fira Code, monospace"] },
+        "size": { "type": "number", "description": "Base font size in pixels.", "default": 14 },
+        "nodeLabel": { "type": "number", "description": "Node label font size.", "default": 12 },
+        "propertyLabel": { "type": "number", "description": "Property label font size.", "default": 12 }
+      }
+    },
+    "icons": {
+      "type": "string",
+      "description": "Icon set identifier or path.",
+      "examples": ["material", "feather", "custom"]
+    },
+    "nodeStyles": {
+      "type": "object",
+      "description": "Visual styling overrides per node category or ID.",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "backgroundColor": { "type": "string" },
+          "borderColor": { "type": "string" },
+          "textColor": { "type": "string" },
+          "borderWidth": { "type": "number" },
+          "borderRadius": { "type": "number" },
+          "shadow": { "type": "string", "description": "Box shadow CSS string." }
+        }
+      }
+    }
+  }
+}

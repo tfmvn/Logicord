@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://logicord.tfm4n.me/schemas/registry.json",
+  "title": "Logicord Node Registry",
+  "description": "Schema for the node definition registry. Discovers and indexes all available node definitions from core and plugins. Used by the editor palette, runtime execution engine, and documentation generator.",
+  "type": "object",
+  "required": ["version"],
+  "properties": {
+    "version": {
+      "type": "integer",
+      "description": "Registry schema version.",
+      "minimum": 1,
+      "default": 1
+    },
+    "generatedAt": {
+      "type": "string",
+      "description": "ISO 8601 timestamp when this registry was generated.",
+      "format": "date-time"
+    },
+    "nodes": {
+      "type": "array",
+      "description": "All registered node definitions.",
+      "items": { "$ref": "node-definition.schema.json" }
+    },
+    "plugins": {
+      "type": "array",
+      "description": "Metadata about contributing plugins.",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "version", "nodeIds"],
+        "properties": {
+          "id": { "type": "string", "description": "Plugin ID." },
+          "name": { "type": "string", "description": "Plugin display name." },
+          "version": { "type": "string", "description": "Plugin version." },
+          "source": { "type": "string", "description": "Installation path or URL of the plugin." },
+          "nodeIds": {
+            "type": "array",
+            "description": "List of node definition IDs contributed by this plugin.",
+            "items": { "type": "string" }
+          },
+          "types": {
+            "type": "array",
+            "description": "Custom types contributed by this plugin.",
+            "items": { "type": "string" }
+          }
+        }
+      }
+    },
+    "categories": {
+      "type": "array",
+      "description": "Palette category definitions.",
+      "items": {
+        "type": "object",
+        "required": ["id", "name"],
+        "properties": {
+          "id": { "type": "string", "description": "Category ID." },
+          "name": { "type": "string", "description": "Display name." },
+          "icon": { "type": "string", "description": "Optional icon name." },
+          "order": { "type": "integer", "description": "Sort order (lower first).", "default": 0 }
+        }
+      }
+    },
+    "types": {
+      "$ref": "type-system.json"
+    }
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "$schema": "https://logicord.tfm4n.me/schemas/project.json",
+  "metadata": {
+    "name": "PingBot",
+    "version": "1.0.0",
+    "description": "A simple bot that responds with 'Pong!' when a user sends 'ping'.",
+    "author": {
+      "name": "Logicord Team"
+    },
+    "license": "MIT",
+    "tags": ["utility", "beginner"],
+    "created": "2024-01-15T10:00:00Z",
+    "updated": "2024-01-20T14:30:00Z"
+  },
+  "variables": [
+    {
+      "name": "pongCount",
+      "type": "Integer",
+      "value": 0,
+      "description": "Total number of pong responses sent.",
+      "scope": "global"
+    }
+  ],
+  "settings": {
+    "autosave": true,
+    "grid": {
+      "enabled": true,
+      "snap": true
+    },
+    "theme": "dark"
+  },
+  "runtime": {
+    "plugins": ["plugins/discord.plugin.json"],
+    "registry": "registry.json"
+  },
+  "graph": {
+    "nodes": [
+      {
+        "id": "n-1",
+        "definitionId": "discord:message_create",
+        "position": { "x": 100, "y": 100 },
+        "values": {
+          "prefix": "!"
+        }
+      },
+      {
+        "id": "n-2",
+        "definitionId": "logic:branch",
+        "position": { "x": 400, "y": 100 }
+      },
+      {
+        "id": "n-3",
+        "definitionId": "discord:send_message",
+        "position": { "x": 700, "y": 50 },
+        "values": {
+          "content": "Pong! 🏓"
+        }
+      },
+      {
+        "id": "n-4",
+        "definitionId": "logic:set_variable",
+        "position": { "x": 700, "y": 250 },
+        "values": {
+          "variableName": "pongCount",
+          "operation": "increment",
+          "amount": 1
+        }
+      }
+    ],
+    "connections": [
+      {
+        "id": "c-1",
+        "source": { "nodeId": "n-1", "portId": "on_message" },
+        "target": { "nodeId": "n-2", "portId": "execute" }
+      },
+      {
+        "id": "c-2",
+        "source": { "nodeId": "n-2", "portId": "true" },
+        "target": { "nodeId": "n-3", "portId": "execute" }
+      },
+      {
+        "id": "c-3",
+        "source": { "nodeId": "n-3", "portId": "done" },
+        "target": { "nodeId": "n-4", "portId": "execute" }
+      }
+    ],
+    "comments": [
+      {
+        "id": "comment-1",
+        "text": "This bot listens for messages starting with '!ping' and responds with 'Pong!'",
+        "position": { "x": 100, "y": 300 },
+        "width": 300,
+        "height": 60
+      }
+    ],
+    "groups": [
+      {
+        "id": "group-1",
+        "title": "Ping Handler",
+        "nodeIds": ["n-2", "n-3", "n-4"],
+        "position": { "x": 400, "y": 50 },
+        "width": 500,
+        "height": 300,
+        "color": "#4a90d9"
+      }
+    ],
+    "viewport": {
+      "x": 250,
+      "y": 200,
+      "zoom": 1.2
+    },
+    "metadata": {
+      "description": "Simple ping/pong Discord bot example.",
+      "entryPoints": ["n-1"]
+    }
+  }
+}

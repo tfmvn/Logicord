@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://logicord.tfm4n.me/schemas/plugin.json",
+  "title": "Logicord Plugin Manifest",
+  "description": "Schema for the plugin manifest file (plugin.json). Plugins provide node definitions (pure data) and metadata. Consumers: Plugin Loader, Registry, Editor, Documentation Generator.",
+  "type": "object",
+  "required": ["id", "name", "version", "author", "nodes"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Unique plugin identifier. Must be globally unique.",
+      "pattern": "^[a-z0-9][a-z0-9._-]*$"
+    },
+    "name": { "type": "string", "description": "Human-readable plugin name." },
+    "version": {
+      "type": "string",
+      "description": "Plugin version using semantic versioning.",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "description": { "type": "string", "description": "Short description of what this plugin provides." },
+    "author": {
+      "type": "object",
+      "required": ["name"],
+      "properties": {
+        "name": { "type": "string", "description": "Author's full name." },
+        "url": { "type": "string", "format": "uri" },
+        "email": { "type": "string", "format": "email" }
+      }
+    },
+    "license": { "type": "string", "description": "License identifier." },
+    "minimumLogicordVersion": {
+      "type": "string",
+      "description": "Minimum Logicord version required to use this plugin.",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "dependencies": {
+      "type": "array",
+      "description": "List of other plugins this plugin depends on.",
+      "items": {
+        "type": "object",
+        "required": ["id", "version"],
+        "properties": {
+          "id": { "type": "string", "description": "Dependency plugin ID." },
+          "version": { "type": "string", "description": "Required version range." }
+        }
+      }
+    },
+    "nodes": {
+      "type": "array",
+      "description": "List of node definitions provided by this plugin. These are pure-data templates — no Python references.",
+      "items": {
+        "oneOf": [
+          { "type": "object", "$ref": "node-definition.schema.json", "description": "Inline node definition." },
+          { "type": "object", "description": "File reference to a node definition.", "properties": { "file": { "type": "string" } }, "required": ["file"] }
+        ]
+      }
+    },
+    "types": {
+      "type": "array",
+      "description": "Custom types provided by this plugin.",
+      "items": {
+        "type": "object",
+        "required": ["name", "description"],
+        "properties": {
+          "name": { "type": "string", "description": "Type name." },
+          "description": { "type": "string", "description": "Type description." },
+          "extends": { "type": "string", "description": "Parent type to extend." }
+        }
+      }
+    },
+    "categories": {
+      "type": "array",
+      "description": "Node palette categories provided by this plugin.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "icon": { "type": "string" }
+        }
+      }
+    },
+    "icons": {
+      "type": "object",
+      "description": "Optional icon set provided by this plugin.",
+      "additionalProperties": { "type": "string" }
+    }
+  }
+}

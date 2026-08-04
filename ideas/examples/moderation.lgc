@@ -1,0 +1,157 @@
+{
+  "$schema": "https://logicord.tfm4n.me/schemas/project.json",
+  "metadata": {
+    "name": "Moderation Suite",
+    "version": "2.1.0",
+    "description": "Moderation bot with auto-delete, warn, kick, and ban commands.",
+    "author": {
+      "name": "Logicord Mods"
+    },
+    "license": "GPL-3.0",
+    "tags": ["moderation", "admin", "utility"],
+    "created": "2024-03-01T09:00:00Z",
+    "updated": "2024-06-15T16:45:00Z"
+  },
+  "variables": [
+    {
+      "name": "modlogChannel",
+      "type": "String",
+      "value": "",
+      "description": "ID of the channel for moderation logs.",
+      "scope": "global"
+    },
+    {
+      "name": "autoDeleteLinks",
+      "type": "Boolean",
+      "value": true,
+      "description": "Whether to auto-delete messages with links.",
+      "scope": "global"
+    },
+    {
+      "name": "warningThreshold",
+      "type": "Integer",
+      "value": 3,
+      "description": "Number of warnings before auto-kick.",
+      "scope": "global"
+    }
+  ],
+  "settings": {
+    "autosave": true,
+    "grid": { "enabled": true, "snap": true },
+    "theme": "dark"
+  },
+  "runtime": {
+    "plugins": [
+      "plugins/discord.plugin.json",
+      "plugins/moderation.plugin.json"
+    ],
+    "registry": "registry.json"
+  },
+  "graph": {
+    "nodes": [
+      {
+        "id": "n-entry",
+        "definitionId": "discord:message_create",
+        "position": { "x": 100, "y": 100 },
+        "values": { "prefix": "!" }
+      },
+      {
+        "id": "n-parse",
+        "definitionId": "logic:parse_command",
+        "position": { "x": 400, "y": 100 }
+      },
+      {
+        "id": "n-warn",
+        "definitionId": "discord:warn_user",
+        "position": { "x": 700, "y": 100 },
+        "values": { "duration": "7d" }
+      },
+      {
+        "id": "n-kick",
+        "definitionId": "discord:kick_user",
+        "position": { "x": 700, "y": 250 },
+        "values": { "reason": "Threshold exceeded" }
+      },
+      {
+        "id": "n-ban",
+        "definitionId": "discord:ban_user",
+        "position": { "x": 700, "y": 400 }
+      },
+      {
+        "id": "n-check-warnings",
+        "definitionId": "moderation:check_warnings",
+        "position": { "x": 400, "y": 300 },
+        "values": { "threshold": "variable:warningThreshold" }
+      },
+      {
+        "id": "n-delete-links",
+        "definitionId": "discord:delete_links",
+        "position": { "x": 400, "y": 500 },
+        "values": { "condition": "variable:autoDeleteLinks" }
+      },
+      {
+        "id": "n-log",
+        "definitionId": "discord:send_embed",
+        "position": { "x": 1000, "y": 200 },
+        "values": {}
+      },
+      {
+        "id": "n-branch",
+        "definitionId": "logic:branch",
+        "position": { "x": 400, "y": 150 }
+      }
+    ],
+    "connections": [
+      {
+        "id": "c-msg-to-parse",
+        "source": { "nodeId": "n-entry", "portId": "on_message" },
+        "target": { "nodeId": "n-parse", "portId": "execute" }
+      },
+      {
+        "id": "c-parse-to-branch",
+        "source": { "nodeId": "n-parse", "portId": "parsed" },
+        "target": { "nodeId": "n-branch", "portId": "execute" }
+      },
+      {
+        "id": "c-delete-links",
+        "source": { "nodeId": "n-delete-links", "portId": "done" },
+        "target": { "nodeId": "n-entry", "portId": "on_message" }
+      }
+    ],
+    "comments": [
+      {
+        "id": "c-warn-system",
+        "text": "Warn users when they exceed the warning threshold. Thresholds are configurable via project variables.",
+        "position": { "x": 600, "y": 450 },
+        "width": 350,
+        "height": 80
+      }
+    ],
+    "groups": [
+      {
+        "id": "g-moderation",
+        "title": "Moderation Commands",
+        "nodeIds": ["n-parse", "n-warn", "n-kick", "n-ban"],
+        "position": { "x": 400, "y": 50 },
+        "width": 800,
+        "height": 450,
+        "collapsed": false,
+        "color": "#e74c3c"
+      },
+      {
+        "id": "g-auto-mod",
+        "title": "Auto-Moderation",
+        "nodeIds": ["n-delete-links"],
+        "position": { "x": 300, "y": 450 },
+        "width": 300,
+        "height": 150,
+        "color": "#9b59b6"
+      }
+    ],
+    "viewport": { "x": 300, "y": 250, "zoom": 1.0 },
+    "metadata": {
+      "description": "Full moderation suite with commands and auto-moderation.",
+      "entryPoints": ["n-entry"]
+    }
+  }
+}

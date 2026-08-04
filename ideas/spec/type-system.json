@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://logicord.tfm4n.me/schemas/type-system.json",
+  "title": "Logicord Type System",
+  "description": "Logicord's internal type system. Defines built-in types and supports custom/plugin-defined types. Types are used for data port validation and property type checking. The runtime resolves types to Python objects using the node ID.",
+  "type": "object",
+  "properties": {
+    "types": {
+      "type": "object",
+      "description": "Map of all known types in the system. Keys are type names.",
+      "properties": {
+        "Execution": { "description": "Control-flow type for execution ports." },
+        "String": { "description": "Text string value." },
+        "Integer": { "description": "Signed 64-bit integer." },
+        "Float": { "description": "64-bit floating-point number." },
+        "Boolean": { "description": "True/false boolean." },
+        "Array": { "description": "Ordered list of values." },
+        "Object": { "description": "Key-value map (generic object)." },
+        "Embed": { "description": "Discord embed structure." },
+        "Message": { "description": "Discord message." },
+        "User": { "description": "Discord user account." },
+        "Member": { "description": "Guild member (extends User)." },
+        "Guild": { "description": "Discord guild/server." },
+        "Role": { "description": "Discord role." },
+        "Channel": { "description": "Base Discord channel." },
+        "VoiceChannel": { "description": "Discord voice channel (extends Channel)." },
+        "Interaction": { "description": "Discord interaction (slash command, button, etc.)." },
+        "Webhook": { "description": "Discord webhook." },
+        "DateTime": { "description": "ISO 8601 date-time." },
+        "Duration": { "description": "Duration in milliseconds." }
+      }
+    },
+    "customTypes": {
+      "type": "object",
+      "description": "Custom types defined by plugins. Key is the type name.",
+      "additionalProperties": {
+        "type": "object",
+        "description": "Type definition.",
+        "properties": {
+          "description": { "type": "string", "description": "Human-readable description." },
+          "extends": { "type": "string", "description": "Parent type name this type extends." }
+        }
+      }
+    }
+  }
+}

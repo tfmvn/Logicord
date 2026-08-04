@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://logicord.tfm4n.me/schemas/connection.json",
+  "title": "Logicord Connection",
+  "description": "Schema for a connection (edge) between two node ports. Defines data and execution flow between nodes. Validation is computed at runtime/editor time, not stored.",
+  "type": "object",
+  "required": ["id", "source", "target"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Unique connection identifier.",
+      "pattern": "^c-[a-zA-Z0-9-]+$"
+    },
+    "source": {
+      "type": "object",
+      "description": "Source endpoint of the connection.",
+      "required": ["nodeId", "portId"],
+      "properties": {
+        "nodeId": { "type": "string", "description": "ID of the source node instance." },
+        "portId": { "type": "string", "description": "ID of the output port on the source node." }
+      }
+    },
+    "target": {
+      "type": "object",
+      "description": "Target endpoint of the connection.",
+      "required": ["nodeId", "portId"],
+      "properties": {
+        "nodeId": { "type": "string", "description": "ID of the target node instance." },
+        "portId": { "type": "string", "description": "ID of the input port on the target node." }
+      }
+    }
+  }
+}

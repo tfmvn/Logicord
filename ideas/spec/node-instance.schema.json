@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://logicord.tfm4n.me/schemas/node-instance.json",
+  "title": "Logicord NodeInstance",
+  "description": "Schema for a concrete instance of a node within a graph. Contains position, reference to definition, and property values. NO runtime implementation details.",
+  "type": "object",
+  "required": ["id", "definitionId", "position"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Unique instance identifier within the graph.",
+      "pattern": "^n-[a-zA-Z0-9-]+$"
+    },
+    "definitionId": {
+      "type": "string",
+      "description": "References the 'id' field from the NodeDefinition. The runtime uses this to resolve the correct Python executor.",
+      "pattern": "^[a-z0-9_]+:[a-z0-9_\\.-]+$",
+      "examples": ["discord:send_message"]
+    },
+    "position": {
+      "type": "object",
+      "description": "Canvas position of this node in pixels.",
+      "required": ["x", "y"],
+      "properties": {
+        "x": { "type": "number", "description": "X coordinate on the canvas." },
+        "y": { "type": "number", "description": "Y coordinate on the canvas." }
+      }
+    },
+    "values": {
+      "type": "object",
+      "description": "Property values for this node instance. Keys are property IDs, values must match the declared type from the NodeDefinition."
+    },
+    "metadata": {
+      "type": "object",
+      "description": "UI state for this instance.",
+      "properties": {
+        "collapsed": {
+          "type": "boolean",
+          "description": "Whether this node's properties panel is collapsed in the editor.",
+          "default": false
+        },
+        "disabled": {
+          "type": "boolean",
+          "description": "Whether this node is disabled (skipped during execution).",
+          "default": false
+        },
+        "comment": {
+          "type": "string",
+          "description": "Optional comment attached to this node instance."
+        }
+      }
+    }
+  }
+}

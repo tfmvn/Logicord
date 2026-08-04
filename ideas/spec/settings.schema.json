@@ -1,0 +1,159 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://logicord.tfm4n.me/schemas/settings.json",
+  "title": "Logicord Settings",
+  "description": "Schema for user editor settings. Stored per-user, applies across all projects. Can be overridden by project-specific settings.",
+  "type": "object",
+  "properties": {
+    "editor": {
+      "type": "object",
+      "description": "Editor UI preferences.",
+      "properties": {
+        "theme": {
+          "type": "string",
+          "description": "Active theme name.",
+          "examples": ["dark", "light"]
+        },
+        "language": {
+          "type": "string",
+          "description": "UI language code.",
+          "examples": ["en", "es", "ja"]
+        },
+        "fontSize": {
+          "type": "number",
+          "description": "Base editor font size in pixels.",
+          "default": 14
+        },
+        "showMinimap": {
+          "type": "boolean",
+          "description": "Show the graph minimap.",
+          "default": true
+        },
+        "showGrid": {
+          "type": "boolean",
+          "description": "Show the canvas grid.",
+          "default": true
+        },
+        "snapToGrid": {
+          "type": "boolean",
+          "description": "Snap nodes to grid when moving.",
+          "default": true
+        },
+        "gridSize": {
+          "type": "number",
+          "description": "Grid size in pixels.",
+          "default": 20,
+          "minimum": 1
+        },
+        "defaultNodeSize": {
+          "type": "object",
+          "description": "Default node dimensions.",
+          "properties": {
+            "width": { "type": "number", "default": 200 },
+            "height": { "type": "number", "default": 80 }
+          }
+        },
+        "animateTransitions": {
+          "type": "boolean",
+          "description": "Enable UI animations.",
+          "default": true
+        },
+        "showHiddenPorts": {
+          "type": "boolean",
+          "description": "Show hidden ports in node inspection.",
+          "default": false
+        }
+      }
+    },
+    "autosave": {
+      "type": "object",
+      "description": "Autosave configuration.",
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "description": "Enable automatic project saving.",
+          "default": true
+        },
+        "intervalSeconds": {
+          "type": "integer",
+          "description": "Autosave interval in seconds.",
+          "default": 30,
+          "minimum": 1
+        },
+        "backupCopies": {
+          "type": "integer",
+          "description": "Number of backup copies to keep.",
+          "default": 5,
+          "minimum": 0
+        }
+      }
+    },
+    "runtime": {
+      "type": "object",
+      "description": "Runtime execution preferences.",
+      "properties": {
+        "autoStart": {
+          "type": "boolean",
+          "description": "Automatically start runtime on application launch.",
+          "default": false
+        },
+        "restartOnCrash": {
+          "type": "boolean",
+          "description": "Restart runtime automatically after a crash.",
+          "default": true
+        },
+        "logLevel": {
+          "type": "string",
+          "description": "Logging verbosity level.",
+          "enum": ["debug", "info", "warn", "error"],
+          "default": "info"
+        }
+      }
+    },
+    "shortcuts": {
+      "type": "object",
+      "description": "Keyboard shortcut configuration.",
+      "additionalProperties": {
+        "type": "string",
+        "description": "Chord or key combination (e.g., 'Ctrl+S', 'Cmd/Ctrl+K')."
+      },
+      "examples": [
+        {
+          "save": "Ctrl+S",
+          "saveAs": "Ctrl+Shift+S",
+          "undo": "Ctrl+Z",
+          "redo": "Ctrl+Y",
+          "delete": "Delete",
+          "duplicate": "Ctrl+D",
+          "selectAll": "Ctrl+A",
+          "zoomIn": "Ctrl+Plus",
+          "zoomOut": "Ctrl+Minus",
+          "resetZoom": "Ctrl+0",
+          "pan": "Space"
+        }
+      ]
+    },
+    "plugins": {
+      "type": "array",
+      "description": "List of installed plugins with their enabled/disabled state.",
+      "items": {
+        "type": "object",
+        "required": ["id", "enabled"],
+        "properties": {
+          "id": { "type": "string", "description": "Plugin identifier." },
+          "enabled": { "type": "boolean", "description": "Whether this plugin is active." },
+          "path": { "type": "string", "description": "Installation path." }
+        }
+      }
+    },
+    "external": {
+      "type": "object",
+      "description": "External tool paths and configurations.",
+      "properties": {
+        "pythonPath": { "type": "string", "description": "Path to Python executable." },
+        "nodePath": { "type": "string", "description": "Path to Node.js executable." },
+        "gitPath": { "type": "string", "description": "Path to Git executable." }
+      }
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://logicord.tfm4n.me/schemas/runtime-context.json",
+  "title": "Logicord Runtime Context",
+  "description": "Documentation of the execution context available during runtime. This is a reference document — the runtime context is a dynamic Python object passed to executors. Consumers: Runtime, Documentation Generator.",
+  "type": "object",
+  "properties": {
+    "guild": { "description": "Discord guild (server) where execution originated. None in DMs." },
+    "member": { "description": "Guild member who triggered execution. None in DMs." },
+    "user": { "description": "Discord user who triggered execution." },
+    "channel": { "description": "Discord channel where the event occurred." },
+    "interaction": { "description": "Discord interaction object if triggered by slash command or component." },
+    "client": { "description": "The Discord bot client instance. Full API access." },
+    "bot": { "description": "Bot user account information." },
+    "variables": { "description": "Map of variable names to current values." },
+    "environment": { "description": "Environment variables map." },
+    "cache": { "description": "Cache interface for storing/retrieving runtime data." }
+  }
+}

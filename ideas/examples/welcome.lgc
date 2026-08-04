@@ -1,0 +1,129 @@
+{
+  "$schema": "https://logicord.tfm4n.me/schemas/project.json",
+  "metadata": {
+    "name": "Welcome Bot",
+    "version": "1.3.2",
+    "description": "Sends a welcome message and assigns a role when a new member joins the server.",
+    "author": {
+      "name": "Community Bots",
+      "url": "https://github.com/community-bots"
+    },
+    "license": "MIT",
+    "tags": ["welcome", "onboarding", "utility"],
+    "created": "2024-05-10T12:00:00Z",
+    "updated": "2024-08-01T09:20:00Z"
+  },
+  "variables": [
+    {
+      "name": "welcomeChannel",
+      "type": "String",
+      "value": "123456789012345678",
+      "description": "Discord channel ID for welcome messages.",
+      "scope": "global"
+    },
+    {
+      "name": "newRoleId",
+      "type": "String",
+      "value": "987654321098765432",
+      "description": "Discord role ID assigned to new members.",
+      "scope": "global"
+    },
+    {
+      "name": "welcomeCount",
+      "type": "Integer",
+      "value": 0,
+      "scope": "global"
+    }
+  ],
+  "settings": {
+    "autosave": true,
+    "grid": { "enabled": true, "snap": false },
+    "theme": "light"
+  },
+  "runtime": {
+    "plugins": ["plugins/discord.plugin.json"],
+    "registry": "registry.json"
+  },
+  "graph": {
+    "nodes": [
+      {
+        "id": "n-join",
+        "definitionId": "discord:member_join",
+        "position": { "x": 100, "y": 100 }
+      },
+      {
+        "id": "n-send-welcome",
+        "definitionId": "discord:send_embed",
+        "position": { "x": 400, "y": 100 },
+        "values": {
+          "title": "Welcome to {guild.name}!",
+          "description": "{member.mention}, we're glad to have you here!",
+          "color": "#3498db",
+          "thumbnail": "{member.avatar}"
+        }
+      },
+      {
+        "id": "n-assign-role",
+        "definitionId": "discord:add_role",
+        "position": { "x": 400, "y": 250 },
+        "values": {
+          "roleId": "variable:newRoleId"
+        }
+      },
+      {
+        "id": "n-increment",
+        "definitionId": "logic:set_variable",
+        "position": { "x": 400, "y": 400 },
+        "values": {
+          "variableName": "welcomeCount",
+          "operation": "increment",
+          "amount": 1
+        }
+      }
+    ],
+    "connections": [
+      {
+        "id": "c-join-to-send",
+        "source": { "nodeId": "n-join", "portId": "on_join" },
+        "target": { "nodeId": "n-send-welcome", "portId": "execute" }
+      },
+      {
+        "id": "c-join-to-role",
+        "source": { "nodeId": "n-join", "portId": "on_join" },
+        "target": { "nodeId": "n-assign-role", "portId": "execute" }
+      },
+      {
+        "id": "c-join-to-increment",
+        "source": { "nodeId": "n-join", "portId": "on_join" },
+        "target": { "nodeId": "n-increment", "portId": "execute" }
+      }
+    ],
+    "comments": [
+      {
+        "id": "c-welcome-note",
+        "text": "When a new member joins, this bot:\n1. Sends a welcome embed\n2. Assigns the 'New Member' role\n3. Increments the welcome counter",
+        "position": { "x": 100, "y": 450 },
+        "width": 300,
+        "height": 100,
+        "color": "#2ecc71"
+      }
+    ],
+    "groups": [
+      {
+        "id": "g-welcome-flow",
+        "title": "Welcome Flow",
+        "nodeIds": ["n-join", "n-send-welcome", "n-assign-role", "n-increment"],
+        "position": { "x": 50, "y": 50 },
+        "width": 600,
+        "height": 500,
+        "collapsed": false,
+        "color": "#2ecc71"
+      }
+    ],
+    "viewport": { "x": 300, "y": 250, "zoom": 1.0 },
+    "metadata": {
+      "description": "Welcome bot using Discord.js event triggers and embed messages.",
+      "entryPoints": ["n-join"]
+    }
+  }
+}

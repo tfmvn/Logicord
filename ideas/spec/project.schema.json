@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://logicord.tfm4n.me/schemas/project.json",
+  "title": "Logicord Project",
+  "description": "Top-level schema for a Logicord project file (.lgc). Defines the complete structure of a visual programming graph for a Discord bot. Consumers: Editor, Runtime.",
+  "type": "object",
+  "required": ["metadata", "graph"],
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "description": "JSON Schema URL for validation.",
+      "const": "https://json-schema.org/draft/2020-12/schema"
+    },
+    "metadata": {
+      "type": "object",
+      "description": "Project metadata. Owner: Editor (display), Runtime (validation).",
+      "required": ["name", "version", "description", "author", "created", "updated"],
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Human-readable project name.",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "version": {
+          "type": "string",
+          "description": "Project version using semantic versioning.",
+          "pattern": "^\\d+\\.\\d+\\.\\d+$"
+        },
+        "description": {
+          "type": "string",
+          "description": "Short description of what this bot project does.",
+          "maxLength": 500
+        },
+        "author": {
+          "type": "object",
+          "required": ["name"],
+          "properties": {
+            "name": { "type": "string", "description": "Author's full name." },
+            "url": { "type": "string", "format": "uri" },
+            "email": { "type": "string", "format": "email" }
+          }
+        },
+        "license": { "type": "string", "description": "License identifier." },
+        "tags": {
+          "type": "array",
+          "description": "Keywords for categorization and search.",
+          "items": { "type": "string", "maxLength": 50 },
+          "maxItems": 20
+        },
+        "created": { "type": "string", "format": "date-time", "description": "ISO 8601 timestamp of creation." },
+        "updated": { "type": "string", "format": "date-time", "description": "ISO 8601 timestamp of last modification." }
+      }
+    },
+    "graph": {
+      "description": "The visual programming graph. Owner: Editor (UI), Runtime (execution).",
+      "allOf": [{ "$ref": "graph.schema.json" }]
+    },
+    "variables": {
+      "type": "array",
+      "description": "Global project variables accessible at runtime. Owner: Editor (initial values), Runtime (current values).",
+      "items": {
+        "type": "object",
+        "required": ["name", "type", "value"],
+        "properties": {
+          "name": { "type": "string", "pattern": "^[a-zA-Z_][a-zA-Z0-9_]*$" },
+          "type": { "type": "string", "description": "Logicord internal type." },
+          "value": { "description": "Initial value. Must match the declared type." },
+          "description": { "type": "string" },
+          "scope": { "type": "string", "enum": ["global", "session"], "default": "global" }
+        }
+      }
+    },
+    "settings": {
+      "type": "object",
+      "description": "Project-specific editor settings. Owner: Editor.",
+      "properties": {
+        "autosave": { "type": "boolean", "default": true },
+        "grid": { "type": "object", "properties": {
+            "enabled": { "type": "boolean", "default": true },
+            "size": { "type": "number", "default": 20 },
+            "snap": { "type": "boolean", "default": true }
+          }
+        },
+        "theme": { "type": "string", "description": "Theme name." }
+      }
+    },
+    "runtime": {
+      "type": "object",
+      "description": "Runtime configuration references. Owner: Runtime.",
+      "properties": {
+        "plugins": { "type": "array", "items": { "type": "string" }, "description": "Paths to plugin manifests." },
+        "env": { "type": "object", "description": "Environment variables for runtime.", "additionalProperties": { "type": "string" } }
+      }
+    }
+  }
+}

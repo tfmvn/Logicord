@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://logicord.tfm4n.me/schemas/template.json",
+  "title": "Logicord Project Template",
+  "description": "Schema for project templates. Used by the 'New Project' dialog. Consumers: Editor, Plugin Loader.",
+  "type": "object",
+  "required": ["id", "name", "description", "graph"],
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "const": "https://json-schema.org/draft/2020-12/schema"
+    },
+    "id": {
+      "type": "string",
+      "description": "Unique template identifier.",
+      "pattern": "^[a-z0-9][a-z0-9._-]*$"
+    },
+    "name": {
+      "type": "string",
+      "description": "Display name of the template."
+    },
+    "description": {
+      "type": "string",
+      "description": "Description of what this template does."
+    },
+    "category": {
+      "type": "string",
+      "description": "Category for grouping templates in the gallery."
+    },
+    "metadata": {
+      "type": "object",
+      "description": "Template metadata.",
+      "properties": {
+        "author": {
+          "type": "object",
+          "properties": {
+            "name": { "type": "string" },
+            "url": { "type": "string", "format": "uri" }
+          }
+        },
+        "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$", "default": "1.0.0" },
+        "difficulty": { "type": "string", "enum": ["beginner", "intermediate", "advanced"], "default": "beginner" },
+        "estimatedTime": { "type": "string" },
+        "icon": { "type": "string" },
+        "previewImage": { "type": "string" }
+      }
+    },
+    "graph": {
+      "description": "The graph content of this template.",
+      "type": "object",
+      "required": ["nodes", "connections"],
+      "properties": {
+        "nodes": { "$ref": "graph.schema.json#/properties/nodes" },
+        "connections": { "$ref": "graph.schema.json#/properties/connections" }
+      }
+    },
+    "variables": {
+      "type": "array",
+      "items": { "type": "object" },
+      "description": "Initial variables for projects created from this template."
+    },
+    "plugins": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Plugin IDs required by this template."
+    }
+  }
+}
