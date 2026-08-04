@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logicord | Visual Programming For Discord</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;700&family=Inter:wght@400;700;900&display=swap');
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            /* 80% Light Theme */
+            color: #000;
+            overflow-x: hidden;
+        }
+
+        .font-mono {
+            font-family: 'Fira Code', monospace;
+        }
+
+        /* Subtle, light background grid */
+        .bg-grid-pattern {
+            background-image:
+                linear-gradient(to right, rgba(0, 0, 0, 0.05) 2px, transparent 2px),
+                linear-gradient(to bottom, rgba(0, 0, 0, 0.05) 2px, transparent 2px);
+            background-size: 48px 48px;
+        }
+
+        /* Editor specific dark grid */
+        .editor-grid {
+            background-image:
+                linear-gradient(to right, rgba(255, 255, 255, 0.05) 2px, transparent 2px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 2px, transparent 2px);
+            background-size: 32px 32px;
+        }
+
+        /* Aggressive focus states */
+        .brutal-focus:focus-visible {
+            outline: none;
+            box-shadow: 0 0 0 4px #fff, 0 0 0 8px #000 !important;
+        }
+
+        /* Motion: Glowing, flowing wires */
+        @keyframes flow-and-pulse {
+            0% {
+                stroke-dashoffset: 24;
+                filter: drop-shadow(0 0 2px rgba(105, 18, 255, 0.4));
+            }
+
+            50% {
+                filter: drop-shadow(0 0 8px rgba(105, 18, 255, 0.8));
+            }
+
+            100% {
+                stroke-dashoffset: 0;
+                filter: drop-shadow(0 0 2px rgba(105, 18, 255, 0.4));
+            }
+        }
+
+        .wire-active {
+            stroke: #6912ff;
+            stroke-width: 4;
+            stroke-dasharray: 12 12;
+            animation: flow-and-pulse 1s linear infinite;
+        }
+
+        /* Static wire for unexecuted paths */
+        .wire-static {
+            stroke: #444;
+            stroke-width: 4;
+        }
+    </style>
+</head>
+
+<body class="selection:bg-black selection:text-white antialiased relative">
+
+    <!-- Global Light Grid -->
+    <div class="fixed inset-0 bg-grid-pattern pointer-events-none z-0"></div>
+
+    <!-- Navigation -->
+    <nav
+        class="sticky top-0 z-50 bg-white border-b-4 border-black px-6 py-4 flex justify-between items-center relative">
+        <div class="text-3xl font-black uppercase tracking-tighter">
+            LOGI<span class="text-[#6912ff]">CORD</span>
+        </div>
+        <div class="hidden md:flex gap-8 font-black uppercase tracking-widest text-sm">
+            <a href="#"
+                class="border-b-4 border-transparent hover:border-black transition-colors py-1 brutal-focus">Platform</a>
+            <a href="#"
+                class="border-b-4 border-transparent hover:border-black transition-colors py-1 brutal-focus">Nodes</a>
+            <a href="#"
+                class="border-b-4 border-transparent hover:border-black transition-colors py-1 brutal-focus">Docs</a>
+            <a href="#"
+                class="border-b-4 border-transparent hover:border-black transition-colors py-1 brutal-focus">GitHub</a>
+        </div>
+        <button
+            class="border-4 border-black bg-black text-white px-6 py-2 font-black uppercase tracking-widest text-xs hover:bg-[#6912ff] transition-all shadow-[4px_4px_0_0_#6912ff] active:translate-y-1 active:translate-x-1 active:shadow-none brutal-focus">
+            Download App
+        </button>
+    </nav>
+
+    <!-- Top to Bottom Hero Section -->
+    <header class="relative z-10 pt-20 pb-24 px-6 max-w-[1400px] mx-auto flex flex-col items-center">
+
+        <!-- Typography Header -->
+        <div class="text-center max-w-4xl mb-16">
+            <div class="flex items-center justify-center gap-4 font-mono font-bold text-xs uppercase mb-8">
+                <span class="border-2 border-black bg-white px-3 py-1 shadow-[2px_2px_0_0_#000]">MIT LICENSE</span>
+                <span class="border-2 border-black bg-white px-3 py-1 shadow-[2px_2px_0_0_#000]">OPEN SOURCE</span>
+                <span
+                    class="border-2 border-black bg-yellow-400 px-3 py-1 shadow-[2px_2px_0_0_#000]">v0.1.0-alpha</span>
+            </div>
+
+            <h1 class="text-6xl md:text-8xl font-black uppercase tracking-tight leading-[0.9] mb-8">
+                VISUAL PROGRAMMING <br> FOR DISCORD.
+            </h1>
+
+            <p class="text-xl md:text-2xl font-bold text-gray-700 uppercase tracking-wide leading-relaxed mb-10">
+                Build production-ready Discord bots <br> using connected logic nodes.<br>
+                <span class="text-black bg-yellow-400 px-2 mt-2 inline-block">No syntax. Just logic.</span>
+            </p>
+
+            <div class="flex justify-center gap-6">
+                <button
+                    class="border-4 border-black bg-[#6912ff] text-white px-10 py-5 font-black uppercase tracking-widest text-lg shadow-[8px_8px_0_0_#000] hover:bg-black transition-all active:translate-y-2 active:translate-x-2 active:shadow-none brutal-focus flex items-center gap-3">
+                    Download for Windows
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3"
+                            d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                    </svg>
+                </button>
+            </div>
+            <p class="font-mono text-xs font-bold text-gray-500 uppercase mt-4">Also available for macOS & Linux</p>
+        </div>
+
+        <!-- The Centerpiece: Massive Editor Mockup (Dark theme creates POP) -->
+        <div
+            class="w-full bg-[#0a0a0a] border-4 border-black shadow-[24px_24px_0_0_#000] h-[600px] relative overflow-hidden flex flex-col">
+
+            <!-- Window Bar -->
+            <div class="h-10 bg-black flex items-center justify-between px-4 border-b-4 border-black z-20">
+                <div class="flex gap-2">
+                    <div class="w-3 h-3 bg-white border-2 border-black"></div>
+                    <div class="w-3 h-3 bg-white border-2 border-black"></div>
+                    <div class="w-3 h-3 bg-white border-2 border-black"></div>
+                </div>
+                <div class="font-mono text-xs font-bold text-white uppercase tracking-widest">
+                    Moderation_Flow.lgc
+                </div>
+                <div class="font-mono text-[10px] text-[#6912ff] font-bold uppercase flex items-center gap-2">
+                    <span class="w-2 h-2 bg-[#6912ff] animate-pulse"></span> Runtime Active
+                </div>
+            </div>
+
+            <!-- Canvas Area -->
+            <div class="flex-grow editor-grid relative z-10 overflow-hidden">
+
+                <!-- Animated SVG Wires -->
+                <svg class="absolute inset-0 w-full h-full pointer-events-none z-10">
+                    <!-- Event to Permission -->
+                    <path d="M 280 200 L 400 200" fill="none" class="wire-active" />
+                    <!-- Permission to Ban (True) -->
+                    <path d="M 640 180 C 720 180, 720 120, 800 120" fill="none" class="wire-active" />
+                    <!-- Permission to End (False) -->
+                    <path d="M 640 220 C 720 220, 720 280, 800 280" fill="none" class="wire-static" />
+                    <!-- Ban to Embed -->
+                    <path d="M 1040 120 L 1140 120" fill="none" class="wire-active" />
+                </svg>
+
+                <!-- Node 1: Event -->
+                <div
+                    class="absolute top-[140px] left-[40px] w-60 bg-white border-4 border-black shadow-[8px_8px_0_0_#000] z-20">
+                    <div
+                        class="bg-black text-white px-3 py-1.5 border-b-4 border-black font-black uppercase text-xs flex justify-between">
+                        <span>Event Listener</span>
+                        <span class="text-gray-400 font-mono">ID:01</span>
+                    </div>
+                    <div class="p-4">
+                        <span class="font-black text-lg uppercase block mb-2 text-black">Slash Command</span>
+                        <div class="bg-gray-100 border-2 border-black p-2 font-mono font-bold text-xs text-black">
+                            Name: /ban
+                        </div>
+                    </div>
+                    <!-- Out Port -->
+                    <div
+                        class="absolute -right-3 top-[60px] w-4 h-4 bg-[#6912ff] border-2 border-black shadow-[2px_2px_0_0_#000]">
+                    </div>
+                </div>
+
+                <!-- Node 2: Permission Check -->
+                <div
+                    class="absolute top-[140px] left-[400px] w-60 bg-white border-4 border-black shadow-[8px_8px_0_0_#000] z-20">
+                    <div
+                        class="absolute -left-3 top-[60px] w-4 h-4 bg-[#6912ff] border-2 border-black shadow-[2px_2px_0_0_#000]">
+                    </div>
+                    <div
+                        class="bg-yellow-400 text-black px-3 py-1.5 border-b-4 border-black font-black uppercase text-xs flex justify-between">
+                        <span>Logic Branch</span>
+                        <span class="font-mono">ID:02</span>
+                    </div>
+                    <div class="p-4">
+                        <span class="font-black text-lg uppercase block mb-2 text-black">Has Permission</span>
+                        <div class="bg-gray-100 border-2 border-black p-2 font-mono font-bold text-[10px] text-black">
+                            Req: BAN_MEMBERS
+                        </div>
+                    </div>
+                    <!-- Out Ports -->
+                    <div
+                        class="absolute -right-3 top-[40px] w-4 h-4 bg-[#6912ff] border-2 border-black shadow-[2px_2px_0_0_#000]">
+                    </div>
+                    <span
+                        class="absolute -right-12 top-[40px] font-mono font-bold text-xs text-white -translate-y-1/2">True</span>
+
+                    <div
+                        class="absolute -right-3 top-[80px] w-4 h-4 bg-gray-500 border-2 border-black shadow-[2px_2px_0_0_#000]">
+                    </div>
+                    <span
+                        class="absolute -right-14 top-[80px] font-mono font-bold text-xs text-gray-500 -translate-y-1/2">False</span>
+                </div>
+
+                <!-- Node 3: Ban Member (True Path) -->
+                <div
+                    class="absolute top-[60px] left-[800px] w-60 bg-white border-4 border-black shadow-[8px_8px_0_0_#000] z-20">
+                    <div
+                        class="absolute -left-3 top-[60px] w-4 h-4 bg-[#6912ff] border-2 border-black shadow-[2px_2px_0_0_#000]">
+                    </div>
+                    <div
+                        class="bg-red-500 text-white px-3 py-1.5 border-b-4 border-black font-black uppercase text-xs flex justify-between">
+                        <span>Action</span>
+                        <span class="font-mono text-black">ID:03</span>
+                    </div>
+                    <div class="p-4">
+                        <span class="font-black text-lg uppercase block mb-2 text-black">Ban Member</span>
+                        <div
+                            class="bg-gray-100 border-2 border-black p-2 font-mono font-bold text-[10px] text-black truncate">
+                            Target: Command.Target
+                        </div>
+                    </div>
+                    <!-- Out Port -->
+                    <div
+                        class="absolute -right-3 top-[60px] w-4 h-4 bg-[#6912ff] border-2 border-black shadow-[2px_2px_0_0_#000]">
+                    </div>
+                </div>
+
+                <!-- Node 4: Log / Embed (End of True Path) -->
+                <div
+                    class="absolute top-[60px] left-[1140px] w-60 bg-white border-4 border-black shadow-[8px_8px_0_0_#000] z-20">
+                    <div
+                        class="absolute -left-3 top-[60px] w-4 h-4 bg-[#6912ff] border-2 border-black shadow-[2px_2px_0_0_#000]">
+                    </div>
+                    <div
+                        class="bg-black text-white px-3 py-1.5 border-b-4 border-black font-black uppercase text-xs flex justify-between">
+                        <span>Action</span>
+                        <span class="font-mono text-gray-400">ID:04</span>
+                    </div>
+                    <div class="p-4">
+                        <span class="font-black text-lg uppercase block mb-2 text-black">Send Embed</span>
+                        <div
+                            class="bg-gray-100 border-2 border-black p-2 font-mono font-bold text-[10px] text-black truncate">
+                            Channel: #mod-logs
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Node 5: End (False Path) -->
+                <div
+                    class="absolute top-[220px] left-[800px] w-48 bg-zinc-800 border-4 border-black shadow-[8px_8px_0_0_#000] z-20 opacity-70">
+                    <div class="absolute -left-3 top-[60px] w-4 h-4 bg-gray-500 border-2 border-black"></div>
+                    <div class="p-4 text-center">
+                        <span class="font-black text-lg uppercase block text-gray-400 mt-4 mb-4">Halt Execution</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </header>
+
+    <!-- Outcomes: What can you build? -->
+    <section class="py-24 max-w-[1400px] mx-auto px-6 relative z-10">
+        <h2
+            class="text-5xl md:text-6xl font-black uppercase tracking-tight mb-16 text-center border-b-8 border-black pb-8">
+            Build Anything.
+        </h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <!-- Outcome 1 -->
+            <div
+                class="bg-white border-4 border-black p-8 shadow-[8px_8px_0_0_#000] hover:-translate-y-2 transition-transform">
+                <div
+                    class="w-12 h-12 bg-black text-white flex items-center justify-center font-black text-2xl border-2 border-black mb-6">
+                    01</div>
+                <h3 class="text-2xl font-black uppercase mb-4">Moderation</h3>
+                <p class="font-bold text-gray-600 text-sm uppercase">Auto-filters, robust warning systems, and complex
+                    permission checks.</p>
+            </div>
+
+            <!-- Outcome 2 -->
+            <div
+                class="bg-white border-4 border-black p-8 shadow-[8px_8px_0_0_#000] hover:-translate-y-2 transition-transform">
+                <div
+                    class="w-12 h-12 bg-[#6912ff] text-white flex items-center justify-center font-black text-2xl border-2 border-black mb-6">
+                    02</div>
+                <h3 class="text-2xl font-black uppercase mb-4">Support Tickets</h3>
+                <p class="font-bold text-gray-600 text-sm uppercase">Private thread generation, transcript logging, and
+                    automated claim buttons.</p>
+            </div>
+
+            <!-- Outcome 3 -->
+            <div
+                class="bg-white border-4 border-black p-8 shadow-[8px_8px_0_0_#000] hover:-translate-y-2 transition-transform">
+                <div
+                    class="w-12 h-12 bg-yellow-400 text-black flex items-center justify-center font-black text-2xl border-2 border-black mb-6">
+                    03</div>
+                <h3 class="text-2xl font-black uppercase mb-4">Economy</h3>
+                <p class="font-bold text-gray-600 text-sm uppercase">Database nodes let you build complex inventory,
+                    shop, and currency systems.</p>
+            </div>
+
+            <!-- Outcome 4 -->
+            <div
+                class="bg-white border-4 border-black p-8 shadow-[8px_8px_0_0_#000] hover:-translate-y-2 transition-transform">
+                <div
+                    class="w-12 h-12 bg-white text-black flex items-center justify-center font-black text-2xl border-4 border-black mb-6">
+                    04</div>
+                <h3 class="text-2xl font-black uppercase mb-4">Automation</h3>
+                <p class="font-bold text-gray-600 text-sm uppercase">Cron jobs, RSS feed parsing, and cross-platform API
+                    integrations.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Templates Section -->
+    <section class="py-24 max-w-[1400px] mx-auto px-6 relative z-10">
+        <div class="flex flex-col md:flex-row justify-between items-end border-b-8 border-black pb-6 mb-12 gap-6">
+            <h2 class="text-5xl font-black uppercase tracking-tight">Templates</h2>
+            <a href="#"
+                class="font-black text-lg uppercase tracking-widest hover:text-[#6912ff] hover:underline decoration-4 brutal-focus">Explore
+                Registry -></a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <!-- Template 1 (Honoring user data silently) -->
+            <a href="#"
+                class="bg-white border-4 border-black flex flex-col shadow-[8px_8px_0_0_#000] hover:-translate-y-2 transition-transform brutal-focus group">
+                <div class="p-6 border-b-4 border-black bg-gray-100 flex-grow">
+                    <h3 class="font-black uppercase text-2xl tracking-tight mb-2">Store Pass Reminder</h3>
+                    <p class="text-xs font-black text-gray-500 uppercase tracking-widest mb-4">Cron / Utility</p>
+                    <p class="font-mono text-sm font-bold text-black border-l-4 border-[#6912ff] pl-2">Wait Node: 8
+                        Minutes</p>
+                </div>
+                <div class="p-4 bg-white flex justify-between items-center">
+                    <span class="font-mono font-black text-sm">12 NODES</span>
+                    <span class="font-black uppercase text-sm group-hover:text-[#6912ff]">Clone +</span>
+                </div>
+            </a>
+
+            <!-- Template 2 -->
+            <a href="#"
+                class="bg-white border-4 border-black flex flex-col shadow-[8px_8px_0_0_#000] hover:-translate-y-2 transition-transform brutal-focus group">
+                <div class="p-6 border-b-4 border-black bg-gray-100 flex-grow">
+                    <h3 class="font-black uppercase text-2xl tracking-tight mb-2">Roblox Asset Sync</h3>
+                    <p class="text-xs font-black text-gray-500 uppercase tracking-widest mb-4">API / Game</p>
+                </div>
+                <div class="p-4 bg-white flex justify-between items-center">
+                    <span class="font-mono font-black text-sm">45 NODES</span>
+                    <span class="font-black uppercase text-sm group-hover:text-[#6912ff]">Clone +</span>
+                </div>
+            </a>
+
+            <!-- Template 3 -->
+            <a href="#"
+                class="bg-white border-4 border-black flex flex-col shadow-[8px_8px_0_0_#000] hover:-translate-y-2 transition-transform brutal-focus group">
+                <div class="p-6 border-b-4 border-black bg-gray-100 flex-grow">
+                    <h3 class="font-black uppercase text-2xl tracking-tight mb-2">Mita AI Chatbot</h3>
+                    <p class="text-xs font-black text-gray-500 uppercase tracking-widest mb-4">Roleplay / AI</p>
+                </div>
+                <div class="p-4 bg-white flex justify-between items-center">
+                    <span class="font-mono font-black text-sm">112 NODES</span>
+                    <span class="font-black uppercase text-sm group-hover:text-[#6912ff]">Clone +</span>
+                </div>
+            </a>
+
+            <!-- Template 4 -->
+            <a href="#"
+                class="bg-white border-4 border-black flex flex-col shadow-[8px_8px_0_0_#000] hover:-translate-y-2 transition-transform brutal-focus group">
+                <div class="p-6 border-b-4 border-black bg-gray-100 flex-grow">
+                    <h3 class="font-black uppercase text-2xl tracking-tight mb-2">Badminton Tracker</h3>
+                    <p class="text-xs font-black text-gray-500 uppercase tracking-widest mb-4">Sports / Database</p>
+                </div>
+                <div class="p-4 bg-white flex justify-between items-center">
+                    <span class="font-mono font-black text-sm">28 NODES</span>
+                    <span class="font-black uppercase text-sm group-hover:text-[#6912ff]">Clone +</span>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <!-- Architecture / Open Source Sell -->
+    <section class="py-24 max-w-[1400px] mx-auto px-6 relative z-10">
+        <div
+            class="bg-white border-4 border-black shadow-[16px_16px_0_0_#000] p-12 lg:p-20 flex flex-col lg:flex-row gap-16 items-center">
+            <div class="w-full lg:w-1/2 space-y-8">
+                <div
+                    class="inline-block border-2 border-black px-4 py-2 font-black text-sm uppercase tracking-widest bg-yellow-400 shadow-[4px_4px_0_0_#000]">
+                    Native Desktop App
+                </div>
+                <h2 class="text-5xl font-black uppercase tracking-tight">Your machine. <br> Your control.</h2>
+                <p class="text-xl font-bold text-gray-700 uppercase leading-relaxed">
+                    Logicord is built using modern frameworks to provide a lightning-fast native desktop experience.
+                </p>
+                <ul class="space-y-4 font-mono font-bold text-sm">
+                    <li class="flex items-center gap-4"><span class="w-4 h-4 bg-black block"></span> Local file saving &
+                        project management</li>
+                    <li class="flex items-center gap-4"><span class="w-4 h-4 bg-black block"></span> Native OS
+                        performance</li>
+                    <li class="flex items-center gap-4"><span class="w-4 h-4 bg-black block"></span> Works entirely
+                        offline</li>
+                </ul>
+            </div>
+
+            <div class="w-full lg:w-1/2 grid grid-cols-1 gap-6">
+                <!-- Mac -->
+                <button
+                    class="w-full bg-white border-4 border-black p-6 flex justify-between items-center hover:bg-gray-100 shadow-[6px_6px_0_0_#000] active:translate-y-1 active:translate-x-1 active:shadow-none brutal-focus">
+                    <span class="font-black text-xl uppercase">Download for macOS</span>
+                    <span class="font-mono font-bold text-sm">Apple Silicon / Intel</span>
+                </button>
+                <!-- Windows -->
+                <button
+                    class="w-full bg-[#6912ff] text-white border-4 border-black p-6 flex justify-between items-center hover:bg-black shadow-[6px_6px_0_0_#000] active:translate-y-1 active:translate-x-1 active:shadow-none brutal-focus">
+                    <span class="font-black text-xl uppercase">Download for Windows</span>
+                    <span class="font-mono font-bold text-sm">.exe Installer</span>
+                </button>
+                <!-- Linux -->
+                <button
+                    class="w-full bg-white border-4 border-black p-6 flex justify-between items-center hover:bg-gray-100 shadow-[6px_6px_0_0_#000] active:translate-y-1 active:translate-x-1 active:shadow-none brutal-focus">
+                    <span class="font-black text-xl uppercase">Download for Linux</span>
+                    <span class="font-mono font-bold text-sm">AppImage / .deb</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t-8 border-black bg-white py-12 relative z-10 mt-12">
+        <div class="max-w-[1400px] mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-8">
+            <div class="text-3xl font-black uppercase tracking-tighter">
+                LOGI<span class="text-[#6912ff]">CORD</span>
+            </div>
+            <div class="flex flex-wrap justify-center gap-8 font-black uppercase tracking-widest text-sm">
+                <a href="#" class="hover:text-[#6912ff] transition-colors brutal-focus">GitHub</a>
+                <a href="#" class="hover:text-[#6912ff] transition-colors brutal-focus">Documentation</a>
+                <a href="#" class="hover:text-[#6912ff] transition-colors brutal-focus">Community Discord</a>
+                <a href="#" class="hover:text-[#6912ff] transition-colors brutal-focus">MIT License</a>
+            </div>
+            <p class="text-sm font-black uppercase tracking-widest text-gray-500">
+                © 2026 LOGICORD.
+            </p>
+        </div>
+    </footer>
+
+</body>
+
+</html>
