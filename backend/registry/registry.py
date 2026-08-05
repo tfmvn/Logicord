@@ -20,11 +20,3 @@ class Registry:
         else:
             return None
 
-
-reg = Registry()
-
-Registry.load(reg)
-
-# print(reg.definitions)
-
-print(reg.get("discord:send_message"))
