@@ -1,0 +1,80 @@
+{
+  "$schema": "https://logicord.tfm4n.me/schemas/node-definition.json",
+  "id": "discord:send_message",
+  "version": "1.0.0",
+  "metadata": {
+    "title": "Send Message",
+    "category": "Discord",
+    "description": "Sends a text message to a Discord channel. Can optionally reply to a specific message and include embeds.",
+    "icon": "message-circle",
+    "color": "#5865F2",
+    "tags": ["discord", "message", "chat", "send"]
+  },
+  "ports": [
+    {
+      "id": "exec_in",
+      "direction": "input",
+      "kind": "execution",
+      "label": "Execute"
+    },
+    {
+      "id": "exec_out",
+      "direction": "output",
+      "kind": "execution",
+      "label": "Done"
+    },
+    {
+      "id": "channel",
+      "direction": "input",
+      "kind": "data",
+      "dataType": "Channel",
+      "label": "Channel"
+    },
+    {
+      "id": "referenceMessage",
+      "direction": "input",
+      "kind": "data",
+      "dataType": "Message",
+      "label": "Reply To"
+    },
+    {
+      "id": "sentMessage",
+      "direction": "output",
+      "kind": "data",
+      "dataType": "Message",
+      "label": "Sent Message"
+    }
+  ],
+  "properties": [
+    {
+      "id": "content",
+      "label": "Message Content",
+      "type": "text",
+      "description": "The text content of the message to send.",
+      "placeholder": "Enter your message here...",
+      "required": false
+    },
+    {
+      "id": "embeds",
+      "label": "Embeds",
+      "type": "embed_editor",
+      "description": "Discord embed objects to include in the message.",
+      "required": false
+    },
+    {
+      "id": "tts",
+      "label": "Text-to-Speech",
+      "type": "boolean",
+      "description": "Whether the message should be sent as text-to-speech.",
+      "defaultValue": false
+    },
+    {
+      "id": "ephemeral",
+      "label": "Ephemeral",
+      "type": "boolean",
+      "description": "Whether to send this message as an ephemeral response (for interaction-based messages only).",
+      "defaultValue": false
+    }
+  ],
+  "supportedContexts": ["guild", "dm", "slash_command"]
+}

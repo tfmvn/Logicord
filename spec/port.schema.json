@@ -22,9 +22,9 @@
           "description": "Direction of flow through this port.",
           "enum": ["input", "output"]
         },
-        "type": {
+        "kind": {
           "type": "string",
-          "description": "Port type: 'execution' for control flow, 'data' for values.",
+          "description": "Port kind: 'execution' for control flow, 'data' for values.",
           "enum": ["execution", "data"]
         },
         "label": {
@@ -51,7 +51,7 @@
         { "$ref": "#/$defs/basePort" },
         {
           "properties": {
-            "type": { "const": "execution" }
+            "kind": { "const": "execution" }
           }
         }
       ]
@@ -63,7 +63,7 @@
         { "$ref": "#/$defs/basePort" },
         {
           "properties": {
-            "type": { "const": "data" },
+            "kind": { "const": "data" },
             "dataType": {
               "type": "string",
               "description": "Type of data this port accepts/provides.",
