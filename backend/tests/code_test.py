@@ -1,29 +1,310 @@
-template = {
+{
+    "$schema": "https://logicord.tfm4n.me/schemas/node-definition.json",
+    "id": "discord:message_create",
+    "version": "1.0.0",
     "metadata": {
-        "name": "",
-        "version": "",
-        "description": "",
-        "author": {"name": ""},
+        "title": "Message Create",
+        "category": "Discord",
+        "description": "Triggers when a new message is created in a Discord channel. Outputs the message, its author, and the channel it was sent in for downstream processing.",
+        "icon": "message-square",
+        "color": "#5865F2",
+        "tags": ["discord", "message", "trigger", "event", "receive"],
+        "searchKeywords": [
+            "on message",
+            "message received",
+            "trigger",
+            "event",
+            "listen",
+            "incoming",
+        ],
     },
-    "variables": [],
-    "settings": {
-        "autosave": True,
-        "grid": {"enabled": True, "snap": True},
-        "theme": "",
-    },
-    "graph": {
-        "nodes": [],
-        "connections": [],
-        "viewport": {"x": 0, "y": 0, "zoom": 1},
-        "metadata": {"entryPoints": []},
-        "comments": [],
-        "groups": [],
-    },
+    "ports": [
+        {
+            "id": "on_message",
+            "direction": "output",
+            "kind": "execution",
+            "label": "On Message",
+        },
+        {
+            "id": "message",
+            "direction": "output",
+            "kind": "data",
+            "dataType": "Message",
+            "label": "Message",
+        },
+        {
+            "id": "author",
+            "direction": "output",
+            "kind": "data",
+            "dataType": "User",
+            "label": "Author",
+        },
+        {
+            "id": "channel",
+            "direction": "output",
+            "kind": "data",
+            "dataType": "Channel",
+            "label": "Channel",
+        },
+    ],
+    "properties": [
+        {
+            "id": "prefix",
+            "label": "Prefix",
+            "type": "text",
+            "description": "Optional message prefix to filter on (e.g. '!'). Only messages starting with this prefix will trigger downstream execution.",
+            "placeholder": "! (optional)",
+            "required": False,
+        },
+        {
+            "id": "ignore_bots",
+            "label": "Ignore Bots",
+            "type": "boolean",
+            "description": "Whether to ignore messages sent by other bots.",
+            "defaultValue": True,
+        },
+    ],
+    "supportedContexts": ["guild", "dm"],
+    "node_path": PosixPath(
+        "/mnt/data/Projects/Discord/Logicord/backend/nodes/discord/message_create"
+    ),
 }
-
-
-project = {"metadata": {"name": "Welcome Bot", "author": {}}}
-
-
-for i, key in enumerate(template):
-    print(i, key)
+{
+    "$schema": "https://logicord.tfm4n.me/schemas/node-definition.json",
+    "id": "logic:branch",
+    "version": "1.0.0",
+    "metadata": {
+        "title": "Branch",
+        "category": "Logic",
+        "description": "Routes execution flow based on a condition. When a boolean value is connected to the Condition port it is evaluated directly; otherwise the node builds the condition from its Field, Operator, and Value properties.",
+        "icon": "git-branch",
+        "color": "#F59E0B",
+        "tags": ["logic", "condition", "if", "branch", "route"],
+        "searchKeywords": [
+            "if",
+            "condition",
+            "branch",
+            "route",
+            "true",
+            "false",
+            "switch",
+            "gate",
+        ],
+    },
+    "ports": [
+        {
+            "id": "execute",
+            "direction": "input",
+            "kind": "execution",
+            "label": "Execute",
+        },
+        {
+            "id": "condition",
+            "direction": "input",
+            "kind": "data",
+            "dataType": "Boolean",
+            "label": "Condition",
+        },
+        {"id": "true", "direction": "output", "kind": "execution", "label": "True"},
+        {"id": "false", "direction": "output", "kind": "execution", "label": "False"},
+    ],
+    "properties": [
+        {
+            "id": "field",
+            "label": "Field",
+            "type": "dropdown",
+            "description": "The context field to evaluate when no data connection is attached to the Condition port.",
+            "options": [
+                {"label": "Message Content", "value": "message.content"},
+                {"label": "Author ID", "value": "author.id"},
+                {"label": "Author Name", "value": "author.name"},
+                {"label": "Channel ID", "value": "channel.id"},
+            ],
+            "defaultValue": "message.content",
+        },
+        {
+            "id": "operator",
+            "label": "Operator",
+            "type": "dropdown",
+            "description": "The comparison operator to apply to the selected field.",
+            "options": [
+                {"label": "Equals", "value": "equals"},
+                {"label": "Not Equals", "value": "not_equals"},
+                {"label": "Contains", "value": "contains"},
+                {"label": "Starts With", "value": "starts_with"},
+                {"label": "Ends With", "value": "ends_with"},
+                {"label": "Greater Than", "value": "greater_than"},
+                {"label": "Less Than", "value": "less_than"},
+            ],
+            "defaultValue": "equals",
+        },
+        {
+            "id": "value",
+            "label": "Value",
+            "type": "text",
+            "description": "The value to compare the field against.",
+            "placeholder": "Enter comparison value...",
+            "required": False,
+        },
+    ],
+    "supportedContexts": ["guild", "dm", "slash_command"],
+    "node_path": PosixPath(
+        "/mnt/data/Projects/Discord/Logicord/backend/nodes/logic/branch"
+    ),
+}
+{
+    "$schema": "https://logicord.tfm4n.me/schemas/node-definition.json",
+    "id": "discord:send_message",
+    "version": "1.0.0",
+    "metadata": {
+        "title": "Send Message",
+        "category": "Discord",
+        "description": "Sends a text message to a Discord channel. Can optionally reply to a specific message and include embeds.",
+        "icon": "message-circle",
+        "color": "#5865F2",
+        "tags": ["discord", "message", "chat", "send"],
+        "searchKeywords": ["send message", "post message", "reply", "discord", "chat"],
+    },
+    "ports": [
+        {
+            "id": "execute",
+            "direction": "input",
+            "kind": "execution",
+            "label": "Execute",
+        },
+        {"id": "done", "direction": "output", "kind": "execution", "label": "Done"},
+        {
+            "id": "channel",
+            "direction": "input",
+            "kind": "data",
+            "dataType": "Channel",
+            "label": "Channel",
+        },
+        {
+            "id": "referenceMessage",
+            "direction": "input",
+            "kind": "data",
+            "dataType": "Message",
+            "label": "Reply To",
+        },
+        {
+            "id": "sentMessage",
+            "direction": "output",
+            "kind": "data",
+            "dataType": "Message",
+            "label": "Sent Message",
+        },
+    ],
+    "properties": [
+        {
+            "id": "content",
+            "label": "Message Content",
+            "type": "text",
+            "description": "The text content of the message to send.",
+            "placeholder": "Enter your message here...",
+            "required": False,
+        },
+        {
+            "id": "embeds",
+            "label": "Embeds",
+            "type": "embed_editor",
+            "description": "Discord embed objects to include in the message.",
+            "required": False,
+        },
+        {
+            "id": "tts",
+            "label": "Text-to-Speech",
+            "type": "boolean",
+            "description": "Whether the message should be sent as text-to-speech.",
+            "defaultValue": False,
+        },
+        {
+            "id": "ephemeral",
+            "label": "Ephemeral",
+            "type": "boolean",
+            "description": "Whether to send this message as an ephemeral response (for interaction-based messages only).",
+            "defaultValue": False,
+        },
+    ],
+    "supportedContexts": ["guild", "dm", "slash_command"],
+    "node_path": PosixPath(
+        "/mnt/data/Projects/Discord/Logicord/backend/nodes/discord/send_message"
+    ),
+}
+{
+    "$schema": "https://logicord.tfm4n.me/schemas/node-definition.json",
+    "id": "logic:set_variable",
+    "version": "1.0.0",
+    "metadata": {
+        "title": "Set Variable",
+        "category": "Logic",
+        "description": "Creates or modifies a named variable. Supports increment, decrement, set, add, and subtract operations.",
+        "icon": "edit-3",
+        "color": "#10B981",
+        "tags": ["variable", "set", "write", "increment", "modify"],
+        "searchKeywords": [
+            "set variable",
+            "write variable",
+            "increment",
+            "modify variable",
+            "assign",
+        ],
+    },
+    "ports": [
+        {
+            "id": "execute",
+            "direction": "input",
+            "kind": "execution",
+            "label": "Execute",
+        },
+        {"id": "done", "direction": "output", "kind": "execution", "label": "Done"},
+    ],
+    "properties": [
+        {
+            "id": "variableName",
+            "label": "Variable Name",
+            "type": "text",
+            "description": "The name of the variable to set or modify.",
+            "placeholder": "Enter variable name...",
+            "required": True,
+        },
+        {
+            "id": "operation",
+            "label": "Operation",
+            "type": "dropdown",
+            "description": "The operation to perform on the variable.",
+            "options": [
+                {"label": "Increment", "value": "increment"},
+                {"label": "Decrement", "value": "decrement"},
+                {"label": "Set", "value": "set"},
+                {"label": "Add", "value": "add"},
+                {"label": "Subtract", "value": "subtract"},
+            ],
+            "defaultValue": "increment",
+        },
+        {
+            "id": "amount",
+            "label": "Amount",
+            "type": "integer",
+            "description": "The amount to increment, decrement, add, or subtract. Used as the assigned value for 'Set' operations.",
+            "defaultValue": 1,
+            "required": False,
+        },
+        {
+            "id": "scope",
+            "label": "Scope",
+            "type": "dropdown",
+            "description": "The scope of the variable to set.",
+            "options": [
+                {"label": "Global", "value": "global"},
+                {"label": "Workflow", "value": "workflow"},
+                {"label": "Local", "value": "local"},
+            ],
+            "defaultValue": "global",
+        },
+    ],
+    "supportedContexts": ["guild", "dm", "slash_command"],
+    "node_path": PosixPath(
+        "/mnt/data/Projects/Discord/Logicord/backend/nodes/logic/set_variable"
+    ),
+}

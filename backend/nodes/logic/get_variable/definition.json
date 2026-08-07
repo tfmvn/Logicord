@@ -1,0 +1,58 @@
+{
+  "$schema": "https://logicord.tfm4n.me/schemas/node-definition.json",
+  "id": "logic:get_variable",
+  "version": "1.0.0",
+  "metadata": {
+    "title": "Get Variable",
+    "category": "Logic",
+    "description": "Reads the current value of a named variable and outputs it as data. Works with both global and scoped variables.",
+    "icon": "copy",
+    "color": "#10B981",
+    "tags": ["variable", "get", "read", "value", "retrieve"],
+    "searchKeywords": ["get variable", "read variable", "variable value", "retrieve", "fetch"]
+  },
+  "ports": [
+    {
+      "id": "execute",
+      "direction": "input",
+      "kind": "execution",
+      "label": "Execute"
+    },
+    {
+      "id": "done",
+      "direction": "output",
+      "kind": "execution",
+      "label": "Done"
+    },
+    {
+      "id": "value",
+      "direction": "output",
+      "kind": "data",
+      "dataType": "Any",
+      "label": "Value"
+    }
+  ],
+  "properties": [
+    {
+      "id": "variableName",
+      "label": "Variable Name",
+      "type": "text",
+      "description": "The name of the variable to read.",
+      "placeholder": "Enter variable name...",
+      "required": true
+    },
+    {
+      "id": "scope",
+      "label": "Scope",
+      "type": "dropdown",
+      "description": "The scope of the variable to read.",
+      "options": [
+        {"label": "Global", "value": "global"},
+        {"label": "Workflow", "value": "workflow"},
+        {"label": "Local", "value": "local"}
+      ],
+      "defaultValue": "global"
+    }
+  ],
+  "supportedContexts": ["guild", "dm", "slash_command"]
+}

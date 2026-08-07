@@ -1,0 +1,37 @@
+{
+  "$schema": "https://logicord.tfm4n.me/schemas/node-definition.json",
+  "id": "logic:print",
+  "version": "1.0.0",
+  "metadata": {
+    "title": "Print",
+    "category": "Logic",
+    "description": "Prints a value to the console for debugging. Useful for inspecting data flowing through a workflow during development.",
+    "icon": "terminal",
+    "color": "#6B7280",
+    "tags": ["logic", "debug", "print", "console", "inspect"],
+    "searchKeywords": ["print", "debug", "console", "log", "inspect", "output"]
+  },
+  "ports": [
+    {
+      "id": "execute",
+      "direction": "input",
+      "kind": "execution",
+      "label": "Execute"
+    },
+    {
+      "id": "done",
+      "direction": "output",
+      "kind": "execution",
+      "label": "Done"
+    },
+    {
+      "id": "value",
+      "direction": "input",
+      "kind": "data",
+      "dataType": "Any",
+      "label": "Value"
+    }
+  ],
+  "properties": [],
+  "supportedContexts": ["guild", "dm", "slash_command"]
+}

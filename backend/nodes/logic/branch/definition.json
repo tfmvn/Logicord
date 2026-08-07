@@ -1,0 +1,81 @@
+{
+  "$schema": "https://logicord.tfm4n.me/schemas/node-definition.json",
+  "id": "logic:branch",
+  "version": "1.0.0",
+  "metadata": {
+    "title": "Branch",
+    "category": "Logic",
+    "description": "Routes execution flow based on a condition. When a boolean value is connected to the Condition port it is evaluated directly; otherwise the node builds the condition from its Field, Operator, and Value properties.",
+    "icon": "git-branch",
+    "color": "#F59E0B",
+    "tags": ["logic", "condition", "if", "branch", "route"],
+    "searchKeywords": ["if", "condition", "branch", "route", "true", "false", "switch", "gate"]
+  },
+  "ports": [
+    {
+      "id": "execute",
+      "direction": "input",
+      "kind": "execution",
+      "label": "Execute"
+    },
+    {
+      "id": "condition",
+      "direction": "input",
+      "kind": "data",
+      "dataType": "Boolean",
+      "label": "Condition"
+    },
+    {
+      "id": "true",
+      "direction": "output",
+      "kind": "execution",
+      "label": "True"
+    },
+    {
+      "id": "false",
+      "direction": "output",
+      "kind": "execution",
+      "label": "False"
+    }
+  ],
+  "properties": [
+    {
+      "id": "field",
+      "label": "Field",
+      "type": "dropdown",
+      "description": "The context field to evaluate when no data connection is attached to the Condition port.",
+      "options": [
+        {"label": "Message Content", "value": "message.content"},
+        {"label": "Author ID", "value": "author.id"},
+        {"label": "Author Name", "value": "author.name"},
+        {"label": "Channel ID", "value": "channel.id"}
+      ],
+      "defaultValue": "message.content"
+    },
+    {
+      "id": "operator",
+      "label": "Operator",
+      "type": "dropdown",
+      "description": "The comparison operator to apply to the selected field.",
+      "options": [
+        {"label": "Equals", "value": "equals"},
+        {"label": "Not Equals", "value": "not_equals"},
+        {"label": "Contains", "value": "contains"},
+        {"label": "Starts With", "value": "starts_with"},
+        {"label": "Ends With", "value": "ends_with"},
+        {"label": "Greater Than", "value": "greater_than"},
+        {"label": "Less Than", "value": "less_than"}
+      ],
+      "defaultValue": "equals"
+    },
+    {
+      "id": "value",
+      "label": "Value",
+      "type": "text",
+      "description": "The value to compare the field against.",
+      "placeholder": "Enter comparison value...",
+      "required": false
+    }
+  ],
+  "supportedContexts": ["guild", "dm", "slash_command"]
+}

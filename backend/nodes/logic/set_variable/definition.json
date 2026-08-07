@@ -1,0 +1,118 @@
+{
+  "$schema": "https://logicord.tfm4n.me/schemas/node-definition.json",
+  "id": "logic:set_variable",
+  "version": "1.0.0",
+  "metadata": {
+    "title": "Set Variable",
+    "category": "Logic",
+    "description": "Creates or modifies a named variable.",
+    "icon": "edit-3",
+    "color": "#10B981",
+    "tags": [
+      "variable",
+      "set",
+      "modify"
+    ],
+    "searchKeywords": [
+      "set variable",
+      "write variable",
+      "modify variable",
+      "assign",
+      "add",
+      "subtract",
+      "multiply",
+      "divide"
+    ]
+  },
+  "ports": [
+    {
+      "id": "execute",
+      "direction": "input",
+      "kind": "execution",
+      "label": "Execute"
+    },
+    {
+      "id": "done",
+      "direction": "output",
+      "kind": "execution",
+      "label": "Done"
+    }
+  ],
+  "properties": [
+    {
+      "id": "variableName",
+      "label": "Variable Name",
+      "type": "text",
+      "description": "The variable to modify.",
+      "placeholder": "Enter variable name...",
+      "required": true
+    },
+    {
+      "id": "operation",
+      "label": "Operation",
+      "type": "dropdown",
+      "description": "Operation to perform.",
+      "options": [
+        {
+          "label": "Set",
+          "value": "set"
+        },
+        {
+          "label": "Add",
+          "value": "add"
+        },
+        {
+          "label": "Subtract",
+          "value": "subtract"
+        },
+        {
+          "label": "Multiply",
+          "value": "multiply"
+        },
+        {
+          "label": "Divide",
+          "value": "divide"
+        },
+        {
+          "label": "Modulo",
+          "value": "modulo"
+        }
+      ],
+      "defaultValue": "set"
+    },
+    {
+      "id": "amount",
+      "label": "Value",
+      "type": "integer",
+      "description": "Value used by the selected operation.",
+      "defaultValue": 0,
+      "required": true
+    },
+    {
+      "id": "scope",
+      "label": "Scope",
+      "type": "dropdown",
+      "description": "Variable scope.",
+      "options": [
+        {
+          "label": "Global",
+          "value": "global"
+        },
+        {
+          "label": "Workflow",
+          "value": "workflow"
+        },
+        {
+          "label": "Local",
+          "value": "local"
+        }
+      ],
+      "defaultValue": "global"
+    }
+  ],
+  "supportedContexts": [
+    "guild",
+    "dm",
+    "slash_command"
+  ]
+}

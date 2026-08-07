@@ -8,17 +8,18 @@
     "description": "Sends a text message to a Discord channel. Can optionally reply to a specific message and include embeds.",
     "icon": "message-circle",
     "color": "#5865F2",
-    "tags": ["discord", "message", "chat", "send"]
+    "tags": ["discord", "message", "chat", "send"],
+    "searchKeywords": ["send message", "post message", "reply", "discord", "chat"]
   },
   "ports": [
     {
-      "id": "exec_in",
+      "id": "execute",
       "direction": "input",
       "kind": "execution",
       "label": "Execute"
     },
     {
-      "id": "exec_out",
+      "id": "done",
       "direction": "output",
       "kind": "execution",
       "label": "Done"

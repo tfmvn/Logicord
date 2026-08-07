@@ -11,7 +11,7 @@ class GraphLoader:
 
             self.graph = data
             return data
-
-graph = GraphLoader()
-
-print(graph.load(Path(Path.cwd() / "examples" / "ping-bot.lgc")))
+        
+    def save(self, project_path, project):
+        with open(project_path, "w") as project_file:
+            json.dump(project, project_file)
