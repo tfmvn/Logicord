@@ -1,0 +1,52 @@
+{
+  "$schema": "https://logicord.tfm4n.me/schemas/node-definition.json",
+  "id": "files:write_file",
+  "version": "1.0.0",
+  "metadata": {
+    "title": "Write File",
+    "category": "Files",
+    "description": "Writes content to a file, overwriting if it already exists.",
+    "icon": "save",
+    "color": "#10B981",
+    "tags": ["file", "write", "save", "create", "io", "disk"],
+    "searchKeywords": ["write file", "save file", "create file", "overwrite", "io"]
+  },
+  "ports": [
+    {
+      "id": "execute",
+      "direction": "input",
+      "kind": "execution",
+      "label": "Execute"
+    },
+    {
+      "id": "content",
+      "direction": "input",
+      "kind": "data",
+      "dataType": "String",
+      "label": "Content"
+    },
+    {
+      "id": "done",
+      "direction": "output",
+      "kind": "execution",
+      "label": "Done"
+    },
+    {
+      "id": "result",
+      "direction": "output",
+      "kind": "data",
+      "dataType": "Boolean",
+      "label": "Success"
+    }
+  ],
+  "properties": [
+    {
+      "id": "path",
+      "type": "text",
+      "label": "File Path",
+      "placeholder": "/path/to/file.txt",
+      "required": true
+    }
+  ],
+  "supportedContexts": ["guild", "dm", "slash_command"]
+}

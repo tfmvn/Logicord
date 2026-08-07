@@ -1,0 +1,57 @@
+{
+  "$schema": "https://logicord.tfm4n.me/schemas/node-definition.json",
+  "id": "logic:for_each",
+  "version": "1.0.0",
+  "metadata": {
+    "title": "For Each",
+    "category": "Logic",
+    "description": "Iterates over a list. For each item, fires the 'Loop' execution output with the current item and index as data. After all items are processed, fires the 'Completed' output.",
+    "icon": "refresh-cw",
+    "color": "#F59E0B",
+    "tags": ["logic", "loop", "iterate", "for each", "collection"],
+    "searchKeywords": ["for each", "loop", "iterate", "array", "list", "collection"]
+  },
+  "ports": [
+    {
+      "id": "execute",
+      "direction": "input",
+      "kind": "execution",
+      "label": "Execute"
+    },
+    {
+      "id": "list",
+      "direction": "input",
+      "kind": "data",
+      "dataType": "Array",
+      "label": "List"
+    },
+    {
+      "id": "loop",
+      "direction": "output",
+      "kind": "execution",
+      "label": "Loop"
+    },
+    {
+      "id": "completed",
+      "direction": "output",
+      "kind": "execution",
+      "label": "Completed"
+    },
+    {
+      "id": "item",
+      "direction": "output",
+      "kind": "data",
+      "dataType": "Any",
+      "label": "Item"
+    },
+    {
+      "id": "index",
+      "direction": "output",
+      "kind": "data",
+      "dataType": "Integer",
+      "label": "Index"
+    }
+  ],
+  "properties": [],
+  "supportedContexts": ["guild", "dm", "slash_command"]
+}

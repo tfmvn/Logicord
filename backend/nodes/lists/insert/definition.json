@@ -1,0 +1,58 @@
+{
+  "$schema": "https://logicord.tfm4n.me/schemas/node-definition.json",
+  "id": "lists:insert",
+  "version": "1.0.0",
+  "metadata": {
+    "title": "Insert",
+    "category": "Lists",
+    "description": "Inserts an item at a specified index within a list.",
+    "icon": "edit-2",
+    "color": "#8B5CF6",
+    "tags": ["list", "insert", "add", "array", "index"],
+    "searchKeywords": ["insert", "add at", "array", "index"]
+  },
+  "ports": [
+    {
+      "id": "execute",
+      "direction": "input",
+      "kind": "execution",
+      "label": "Execute"
+    },
+    {
+      "id": "list",
+      "direction": "input",
+      "kind": "data",
+      "dataType": "Array",
+      "label": "List"
+    },
+    {
+      "id": "item",
+      "direction": "input",
+      "kind": "data",
+      "dataType": "Any",
+      "label": "Item"
+    },
+    {
+      "id": "index",
+      "direction": "input",
+      "kind": "data",
+      "dataType": "Integer",
+      "label": "Index"
+    },
+    {
+      "id": "done",
+      "direction": "output",
+      "kind": "execution",
+      "label": "Done"
+    },
+    {
+      "id": "result",
+      "direction": "output",
+      "kind": "data",
+      "dataType": "Array",
+      "label": "Result"
+    }
+  ],
+  "properties": [],
+  "supportedContexts": ["guild", "dm", "slash_command"]
+}

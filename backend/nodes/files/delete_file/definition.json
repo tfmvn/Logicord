@@ -1,0 +1,45 @@
+{
+  "$schema": "https://logicord.tfm4n.me/schemas/node-definition.json",
+  "id": "files:delete_file",
+  "version": "1.0.0",
+  "metadata": {
+    "title": "Delete File",
+    "category": "Files",
+    "description": "Deletes a file from the filesystem.",
+    "icon": "trash-2",
+    "color": "#10B981",
+    "tags": ["file", "delete", "remove", "trash", "io", "disk"],
+    "searchKeywords": ["delete file", "remove file", "destroy file", "io"]
+  },
+  "ports": [
+    {
+      "id": "execute",
+      "direction": "input",
+      "kind": "execution",
+      "label": "Execute"
+    },
+    {
+      "id": "done",
+      "direction": "output",
+      "kind": "execution",
+      "label": "Done"
+    },
+    {
+      "id": "result",
+      "direction": "output",
+      "kind": "data",
+      "dataType": "Boolean",
+      "label": "Success"
+    }
+  ],
+  "properties": [
+    {
+      "id": "path",
+      "type": "text",
+      "label": "File Path",
+      "placeholder": "/path/to/file.txt",
+      "required": true
+    }
+  ],
+  "supportedContexts": ["guild", "dm", "slash_command"]
+}

@@ -1,0 +1,56 @@
+{
+  "$schema": "https://logicord.tfm4n.me/schemas/node-definition.json",
+  "id": "discord:create_embed",
+  "version": "1.0.0",
+  "metadata": {
+    "title": "Create Embed",
+    "category": "Discord",
+    "description": "Creates a new Discord embed with optional title, description, and color.",
+    "icon": "layout",
+    "color": "#5865F2",
+    "tags": ["discord", "embed", "create", "rich", "formatting"],
+    "searchKeywords": ["create embed", "rich embed", "formatted", "embed builder"]
+  },
+  "ports": [
+    {
+      "id": "execute",
+      "direction": "input",
+      "kind": "execution",
+      "label": "Execute"
+    },
+    {
+      "id": "done",
+      "direction": "output",
+      "kind": "execution",
+      "label": "Done"
+    },
+    {
+      "id": "result",
+      "direction": "output",
+      "kind": "data",
+      "dataType": "Embed",
+      "label": "Embed"
+    }
+  ],
+  "properties": [
+    {
+      "id": "title",
+      "type": "text",
+      "label": "Title",
+      "placeholder": "Embed title..."
+    },
+    {
+      "id": "description",
+      "type": "text",
+      "label": "Description",
+      "placeholder": "Embed description..."
+    },
+    {
+      "id": "color",
+      "type": "color_picker",
+      "label": "Color",
+      "defaultValue": "#0099ff"
+    }
+  ],
+  "supportedContexts": ["guild", "dm", "slash_command"]
+}

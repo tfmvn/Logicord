@@ -1,0 +1,44 @@
+{
+  "$schema": "https://logicord.tfm4n.me/schemas/node-definition.json",
+  "id": "json:stringify_json",
+  "version": "1.0.0",
+  "metadata": {
+    "title": "Stringify JSON",
+    "category": "JSON",
+    "description": "Serializes an object or array into a JSON string.",
+    "icon": "copy",
+    "color": "#6366F1",
+    "tags": ["json", "stringify", "encode", "serialize", "dump"],
+    "searchKeywords": ["stringify", "serialize", "json", "encode", "dump"]
+  },
+  "ports": [
+    {
+      "id": "execute",
+      "direction": "input",
+      "kind": "execution",
+      "label": "Execute"
+    },
+    {
+      "id": "value",
+      "direction": "input",
+      "kind": "data",
+      "dataType": "Any",
+      "label": "Value"
+    },
+    {
+      "id": "done",
+      "direction": "output",
+      "kind": "execution",
+      "label": "Done"
+    },
+    {
+      "id": "result",
+      "direction": "output",
+      "kind": "data",
+      "dataType": "String",
+      "label": "JSON String"
+    }
+  ],
+  "properties": [],
+  "supportedContexts": ["guild", "dm", "slash_command"]
+}

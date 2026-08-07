@@ -1,0 +1,51 @@
+{
+  "$schema": "https://logicord.tfm4n.me/schemas/node-definition.json",
+  "id": "discord:remove_role",
+  "version": "1.0.0",
+  "metadata": {
+    "title": "Remove Role",
+    "category": "Discord",
+    "description": "Removes a role from a guild member.",
+    "icon": "tag",
+    "color": "#5865F2",
+    "tags": ["discord", "role", "remove", "delete", "member", "guild"],
+    "searchKeywords": ["remove role", "delete role", "strip role", "role"]
+  },
+  "ports": [
+    {
+      "id": "execute",
+      "direction": "input",
+      "kind": "execution",
+      "label": "Execute"
+    },
+    {
+      "id": "member",
+      "direction": "input",
+      "kind": "data",
+      "dataType": "Member",
+      "label": "Member"
+    },
+    {
+      "id": "role",
+      "direction": "input",
+      "kind": "data",
+      "dataType": "Role",
+      "label": "Role"
+    },
+    {
+      "id": "done",
+      "direction": "output",
+      "kind": "execution",
+      "label": "Done"
+    },
+    {
+      "id": "result",
+      "direction": "output",
+      "kind": "data",
+      "dataType": "Boolean",
+      "label": "Result"
+    }
+  ],
+  "properties": [],
+  "supportedContexts": ["guild", "dm", "slash_command"]
+}

@@ -1,0 +1,44 @@
+{
+  "$schema": "https://logicord.tfm4n.me/schemas/node-definition.json",
+  "id": "discord:get_channel",
+  "version": "1.0.0",
+  "metadata": {
+    "title": "Get Channel",
+    "category": "Discord",
+    "description": "Fetches a Discord channel by its ID.",
+    "icon": "hash",
+    "color": "#5865F2",
+    "tags": ["discord", "channel", "fetch", "get", "retrieve"],
+    "searchKeywords": ["get channel", "fetch channel", "lookup", "channel ID"]
+  },
+  "ports": [
+    {
+      "id": "execute",
+      "direction": "input",
+      "kind": "execution",
+      "label": "Execute"
+    },
+    {
+      "id": "done",
+      "direction": "output",
+      "kind": "execution",
+      "label": "Done"
+    },
+    {
+      "id": "result",
+      "direction": "output",
+      "kind": "data",
+      "dataType": "Channel",
+      "label": "Result"
+    }
+  ],
+  "properties": [
+    {
+      "id": "channelId",
+      "type": "text",
+      "label": "Channel ID",
+      "required": true
+    }
+  ],
+  "supportedContexts": ["guild", "dm", "slash_command"]
+}

@@ -1,0 +1,44 @@
+{
+  "$schema": "https://logicord.tfm4n.me/schemas/node-definition.json",
+  "id": "math:ceil",
+  "version": "1.0.0",
+  "metadata": {
+    "title": "Ceil",
+    "category": "Math",
+    "description": "Returns the smallest integer greater than or equal to the given number.",
+    "icon": "arrow-up",
+    "color": "#3B82F6",
+    "tags": ["math", "ceil", "ceiling", "rounding", "up", "integer"],
+    "searchKeywords": ["ceil", "ceiling", "round up", "least integer"]
+  },
+  "ports": [
+    {
+      "id": "execute",
+      "direction": "input",
+      "kind": "execution",
+      "label": "Execute"
+    },
+    {
+      "id": "value",
+      "direction": "input",
+      "kind": "data",
+      "dataType": "Float",
+      "label": "Value"
+    },
+    {
+      "id": "done",
+      "direction": "output",
+      "kind": "execution",
+      "label": "Done"
+    },
+    {
+      "id": "result",
+      "direction": "output",
+      "kind": "data",
+      "dataType": "Integer",
+      "label": "Result"
+    }
+  ],
+  "properties": [],
+  "supportedContexts": ["guild", "dm", "slash_command"]
+}

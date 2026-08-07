@@ -1,0 +1,37 @@
+{
+  "$schema": "https://logicord.tfm4n.me/schemas/node-definition.json",
+  "id": "utility:uuid",
+  "version": "1.0.0",
+  "metadata": {
+    "title": "UUID",
+    "category": "Utility",
+    "description": "Generates a random universally unique identifier (UUIDv4).",
+    "icon": "hash",
+    "color": "#6B7280",
+    "tags": ["utility", "uuid", "unique", "identifier", "random", "id"],
+    "searchKeywords": ["uuid", "unique", "identifier", "id", "random", "guid"]
+  },
+  "ports": [
+    {
+      "id": "execute",
+      "direction": "input",
+      "kind": "execution",
+      "label": "Execute"
+    },
+    {
+      "id": "done",
+      "direction": "output",
+      "kind": "execution",
+      "label": "Done"
+    },
+    {
+      "id": "result",
+      "direction": "output",
+      "kind": "data",
+      "dataType": "String",
+      "label": "Result"
+    }
+  ],
+  "properties": [],
+  "supportedContexts": ["guild", "dm", "slash_command"]
+}

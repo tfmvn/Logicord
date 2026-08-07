@@ -1,0 +1,59 @@
+{
+  "$schema": "https://logicord.tfm4n.me/schemas/node-definition.json",
+  "id": "http:delete",
+  "version": "1.0.0",
+  "metadata": {
+    "title": "DELETE",
+    "category": "HTTP",
+    "description": "Makes an HTTP DELETE request and returns the response.",
+    "icon": "trash-2",
+    "color": "#F97316",
+    "tags": ["http", "delete", "request", "remove", "api", "rest", "destroy"],
+    "searchKeywords": ["delete", "request", "remove", "http", "api", "rest", "url"]
+  },
+  "ports": [
+    {
+      "id": "execute",
+      "direction": "input",
+      "kind": "execution",
+      "label": "Execute"
+    },
+    {
+      "id": "headers",
+      "direction": "input",
+      "kind": "data",
+      "dataType": "Object",
+      "label": "Headers"
+    },
+    {
+      "id": "done",
+      "direction": "output",
+      "kind": "execution",
+      "label": "Done"
+    },
+    {
+      "id": "result",
+      "direction": "output",
+      "kind": "data",
+      "dataType": "Any",
+      "label": "Response Body"
+    },
+    {
+      "id": "statusCode",
+      "direction": "output",
+      "kind": "data",
+      "dataType": "Integer",
+      "label": "Status Code"
+    }
+  ],
+  "properties": [
+    {
+      "id": "url",
+      "type": "text",
+      "label": "URL",
+      "placeholder": "https://api.example.com/...",
+      "required": true
+    }
+  ],
+  "supportedContexts": ["guild", "dm", "slash_command"]
+}

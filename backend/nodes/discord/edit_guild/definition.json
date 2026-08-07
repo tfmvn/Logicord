@@ -1,0 +1,51 @@
+{
+  "$schema": "https://logicord.tfm4n.me/schemas/node-definition.json",
+  "id": "discord:edit_guild",
+  "version": "1.0.0",
+  "metadata": {
+    "title": "Edit Guild",
+    "category": "Discord",
+    "description": "Edits a guild's properties such as name.",
+    "icon": "edit-2",
+    "color": "#5865F2",
+    "tags": ["discord", "guild", "edit", "update", "server", "rename"],
+    "searchKeywords": ["edit guild", "update guild", "rename server", "modify guild"]
+  },
+  "ports": [
+    {
+      "id": "execute",
+      "direction": "input",
+      "kind": "execution",
+      "label": "Execute"
+    },
+    {
+      "id": "guild",
+      "direction": "input",
+      "kind": "data",
+      "dataType": "Guild",
+      "label": "Guild"
+    },
+    {
+      "id": "done",
+      "direction": "output",
+      "kind": "execution",
+      "label": "Done"
+    },
+    {
+      "id": "result",
+      "direction": "output",
+      "kind": "data",
+      "dataType": "Guild",
+      "label": "Result"
+    }
+  ],
+  "properties": [
+    {
+      "id": "name",
+      "type": "text",
+      "label": "New Server Name",
+      "placeholder": "Enter new guild name..."
+    }
+  ],
+  "supportedContexts": ["guild"]
+}

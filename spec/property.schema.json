@@ -5,25 +5,57 @@
   "description": "Schema for a node property/field definition. Supports all input types including Discord-specific pickers, code editors, and embed editors.",
   "type": "object",
   "oneOf": [
-    { "$ref": "#/$defs/textField" },
-    { "$ref": "#/$defs/integerField" },
-    { "$ref": "#/$defs/floatField" },
-    { "$ref": "#/$defs/booleanField" },
-    { "$ref": "#/$defs/dropdownField" },
-    { "$ref": "#/$defs/multiSelectField" },
-    { "$ref": "#/$defs/channelPickerField" },
-    { "$ref": "#/$defs/rolePickerField" },
-    { "$ref": "#/$defs/userPickerField" },
-    { "$ref": "#/$defs/colorPickerField" },
-    { "$ref": "#/$defs/filePickerField" },
-    { "$ref": "#/$defs/codeEditorField" },
-    { "$ref": "#/$defs/embedEditorField" },
-    { "$ref": "#/$defs/jsonEditorField" }
+    {
+      "$ref": "#/$defs/textField"
+    },
+    {
+      "$ref": "#/$defs/integerField"
+    },
+    {
+      "$ref": "#/$defs/floatField"
+    },
+    {
+      "$ref": "#/$defs/booleanField"
+    },
+    {
+      "$ref": "#/$defs/dropdownField"
+    },
+    {
+      "$ref": "#/$defs/multiSelectField"
+    },
+    {
+      "$ref": "#/$defs/channelPickerField"
+    },
+    {
+      "$ref": "#/$defs/rolePickerField"
+    },
+    {
+      "$ref": "#/$defs/userPickerField"
+    },
+    {
+      "$ref": "#/$defs/colorPickerField"
+    },
+    {
+      "$ref": "#/$defs/filePickerField"
+    },
+    {
+      "$ref": "#/$defs/codeEditorField"
+    },
+    {
+      "$ref": "#/$defs/embedEditorField"
+    },
+    {
+      "$ref": "#/$defs/jsonEditorField"
+    }
   ],
   "$defs": {
     "baseField": {
       "type": "object",
-      "required": ["id", "label", "type"],
+      "required": [
+        "id",
+        "label",
+        "type"
+      ],
       "properties": {
         "id": {
           "type": "string",
@@ -58,23 +90,48 @@
       "type": "object",
       "description": "Validation rules for a property.",
       "properties": {
-        "minLength": { "type": "integer", "minimum": 0, "description": "Minimum string length." },
-        "maxLength": { "type": "integer", "minimum": 0, "description": "Maximum string length." },
-        "minimum": { "type": "number", "description": "Minimum numeric value." },
-        "maximum": { "type": "number", "description": "Maximum numeric value." },
-        "pattern": { "type": "string", "description": "Regex pattern for string validation." }
+        "minLength": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Minimum string length."
+        },
+        "maxLength": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Maximum string length."
+        },
+        "minimum": {
+          "type": "number",
+          "description": "Minimum numeric value."
+        },
+        "maximum": {
+          "type": "number",
+          "description": "Maximum numeric value."
+        },
+        "pattern": {
+          "type": "string",
+          "description": "Regex pattern for string validation."
+        }
       }
     },
     "textField": {
       "type": "object",
       "description": "A single-line text input field.",
       "allOf": [
-        { "$ref": "#/$defs/baseField" },
+        {
+          "$ref": "#/$defs/baseField"
+        },
         {
           "properties": {
-            "type": { "const": "text" },
-            "defaultValue": { "type": "string" },
-            "validation": { "$ref": "#/$defs/validation" }
+            "type": {
+              "const": "text"
+            },
+            "defaultValue": {
+              "type": "string"
+            },
+            "validation": {
+              "$ref": "#/$defs/validation"
+            }
           }
         }
       ]
@@ -83,13 +140,24 @@
       "type": "object",
       "description": "An integer input field with spinner controls.",
       "allOf": [
-        { "$ref": "#/$defs/baseField" },
+        {
+          "$ref": "#/$defs/baseField"
+        },
         {
           "properties": {
-            "type": { "const": "integer" },
-            "defaultValue": { "type": "integer" },
-            "validation": { "$ref": "#/$defs/validation" },
-            "step": { "type": "integer", "default": 1 }
+            "type": {
+              "const": "integer"
+            },
+            "defaultValue": {
+              "type": "integer"
+            },
+            "validation": {
+              "$ref": "#/$defs/validation"
+            },
+            "step": {
+              "type": "integer",
+              "default": 1
+            }
           }
         }
       ]
@@ -98,13 +166,24 @@
       "type": "object",
       "description": "A floating-point number input field.",
       "allOf": [
-        { "$ref": "#/$defs/baseField" },
+        {
+          "$ref": "#/$defs/baseField"
+        },
         {
           "properties": {
-            "type": { "const": "float" },
-            "defaultValue": { "type": "number" },
-            "validation": { "$ref": "#/$defs/validation" },
-            "step": { "type": "number", "default": 0.1 }
+            "type": {
+              "const": "float"
+            },
+            "defaultValue": {
+              "type": "number"
+            },
+            "validation": {
+              "$ref": "#/$defs/validation"
+            },
+            "step": {
+              "type": "number",
+              "default": 0.1
+            }
           }
         }
       ]
@@ -113,11 +192,17 @@
       "type": "object",
       "description": "A checkbox toggle field.",
       "allOf": [
-        { "$ref": "#/$defs/baseField" },
+        {
+          "$ref": "#/$defs/baseField"
+        },
         {
           "properties": {
-            "type": { "const": "boolean" },
-            "defaultValue": { "type": "boolean" }
+            "type": {
+              "const": "boolean"
+            },
+            "defaultValue": {
+              "type": "boolean"
+            }
           }
         }
       ]
@@ -126,26 +211,42 @@
       "type": "object",
       "description": "A dropdown select field with a list of options.",
       "allOf": [
-        { "$ref": "#/$defs/baseField" },
+        {
+          "$ref": "#/$defs/baseField"
+        },
         {
           "properties": {
-            "type": { "const": "dropdown" },
+            "type": {
+              "const": "dropdown"
+            },
             "options": {
               "type": "array",
               "description": "List of selectable options.",
               "items": {
                 "type": "object",
-                "required": ["label", "value"],
+                "required": [
+                  "label",
+                  "value"
+                ],
                 "properties": {
-                  "label": { "type": "string", "description": "Display label for the option." },
-                  "value": { "description": "Value stored when this option is selected." }
+                  "label": {
+                    "type": "string",
+                    "description": "Display label for the option."
+                  },
+                  "value": {
+                    "description": "Value stored when this option is selected."
+                  }
                 }
               },
               "minItems": 1
             },
-            "defaultValue": { "description": "First option's value by default." }
+            "defaultValue": {
+              "description": "First option's value by default."
+            }
           },
-          "required": ["options"]
+          "required": [
+            "options"
+          ]
         }
       ]
     },
@@ -153,25 +254,41 @@
       "type": "object",
       "description": "A multi-select field allowing multiple selections from options.",
       "allOf": [
-        { "$ref": "#/$defs/baseField" },
+        {
+          "$ref": "#/$defs/baseField"
+        },
         {
           "properties": {
-            "type": { "const": "multi_select" },
+            "type": {
+              "const": "multi_select"
+            },
             "options": {
               "type": "array",
               "items": {
                 "type": "object",
-                "required": ["label", "value"],
+                "required": [
+                  "label",
+                  "value"
+                ],
                 "properties": {
-                  "label": { "type": "string" },
-                  "value": { "description": "Value stored for this option." }
+                  "label": {
+                    "type": "string"
+                  },
+                  "value": {
+                    "description": "Value stored for this option."
+                  }
                 }
               },
               "minItems": 1
             },
-            "defaultValue": { "type": "array", "description": "Array of selected values." }
+            "defaultValue": {
+              "type": "array",
+              "description": "Array of selected values."
+            }
           },
-          "required": ["options"]
+          "required": [
+            "options"
+          ]
         }
       ]
     },
@@ -179,15 +296,23 @@
       "type": "object",
       "description": "A Discord channel picker. Stores channel ID as string.",
       "allOf": [
-        { "$ref": "#/$defs/baseField" },
+        {
+          "$ref": "#/$defs/baseField"
+        },
         {
           "properties": {
-            "type": { "const": "channel_picker" },
-            "defaultValue": { "type": "string" },
+            "type": {
+              "const": "channel_picker"
+            },
+            "defaultValue": {
+              "type": "string"
+            },
             "channelTypes": {
               "type": "array",
               "description": "Allowed Discord channel types.",
-              "items": { "type": "string" }
+              "items": {
+                "type": "string"
+              }
             }
           }
         }
@@ -197,11 +322,17 @@
       "type": "object",
       "description": "A Discord role picker. Stores role ID as string.",
       "allOf": [
-        { "$ref": "#/$defs/baseField" },
+        {
+          "$ref": "#/$defs/baseField"
+        },
         {
           "properties": {
-            "type": { "const": "role_picker" },
-            "defaultValue": { "type": "string" }
+            "type": {
+              "const": "role_picker"
+            },
+            "defaultValue": {
+              "type": "string"
+            }
           }
         }
       ]
@@ -210,11 +341,17 @@
       "type": "object",
       "description": "A Discord user picker. Stores user ID as string.",
       "allOf": [
-        { "$ref": "#/$defs/baseField" },
+        {
+          "$ref": "#/$defs/baseField"
+        },
         {
           "properties": {
-            "type": { "const": "user_picker" },
-            "defaultValue": { "type": "string" }
+            "type": {
+              "const": "user_picker"
+            },
+            "defaultValue": {
+              "type": "string"
+            }
           }
         }
       ]
@@ -223,11 +360,18 @@
       "type": "object",
       "description": "A color picker field. Stores hex color string.",
       "allOf": [
-        { "$ref": "#/$defs/baseField" },
+        {
+          "$ref": "#/$defs/baseField"
+        },
         {
           "properties": {
-            "type": { "const": "color_picker" },
-            "defaultValue": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" }
+            "type": {
+              "const": "color_picker"
+            },
+            "defaultValue": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            }
           }
         }
       ]
@@ -236,15 +380,23 @@
       "type": "object",
       "description": "A file picker for local file selection.",
       "allOf": [
-        { "$ref": "#/$defs/baseField" },
+        {
+          "$ref": "#/$defs/baseField"
+        },
         {
           "properties": {
-            "type": { "const": "file_picker" },
-            "defaultValue": { "type": "string" },
+            "type": {
+              "const": "file_picker"
+            },
+            "defaultValue": {
+              "type": "string"
+            },
             "accept": {
               "type": "array",
               "description": "Accepted file extensions.",
-              "items": { "type": "string" }
+              "items": {
+                "type": "string"
+              }
             }
           }
         }
@@ -254,11 +406,17 @@
       "type": "object",
       "description": "A code editor field for writing expressions or scripts.",
       "allOf": [
-        { "$ref": "#/$defs/baseField" },
+        {
+          "$ref": "#/$defs/baseField"
+        },
         {
           "properties": {
-            "type": { "const": "code_editor" },
-            "defaultValue": { "type": "string" },
+            "type": {
+              "const": "code_editor"
+            },
+            "defaultValue": {
+              "type": "string"
+            },
             "language": {
               "type": "string",
               "description": "Language for syntax highlighting."
@@ -271,11 +429,17 @@
       "type": "object",
       "description": "A structured Discord embed editor. Stores as JSON object.",
       "allOf": [
-        { "$ref": "#/$defs/baseField" },
+        {
+          "$ref": "#/$defs/baseField"
+        },
         {
           "properties": {
-            "type": { "const": "embed_editor" },
-            "defaultValue": { "type": "object" }
+            "type": {
+              "const": "embed_editor"
+            },
+            "defaultValue": {
+              "type": "object"
+            }
           }
         }
       ]
@@ -284,11 +448,17 @@
       "type": "object",
       "description": "A JSON editor field for arbitrary structured data.",
       "allOf": [
-        { "$ref": "#/$defs/baseField" },
+        {
+          "$ref": "#/$defs/baseField"
+        },
         {
           "properties": {
-            "type": { "const": "json_editor" },
-            "defaultValue": { "description": "Valid JSON of any type." }
+            "type": {
+              "const": "json_editor"
+            },
+            "defaultValue": {
+              "description": "Valid JSON of any type."
+            }
           }
         }
       ]

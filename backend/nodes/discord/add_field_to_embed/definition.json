@@ -1,0 +1,57 @@
+{
+  "$schema": "https://logicord.tfm4n.me/schemas/node-definition.json",
+  "id": "discord:add_field_to_embed",
+  "version": "1.0.0",
+  "metadata": {
+    "title": "Add Field to Embed",
+    "category": "Discord",
+    "description": "Adds a field (name-value pair) to an existing embed.",
+    "icon": "plus-square",
+    "color": "#5865F2",
+    "tags": ["discord", "embed", "field", "add", "append"],
+    "searchKeywords": ["add field", "embed field", "field", "append field"]
+  },
+  "ports": [
+    {
+      "id": "execute",
+      "direction": "input",
+      "kind": "execution",
+      "label": "Execute"
+    },
+    {
+      "id": "embed",
+      "direction": "input",
+      "kind": "data",
+      "dataType": "Embed",
+      "label": "Embed"
+    },
+    {
+      "id": "done",
+      "direction": "output",
+      "kind": "execution",
+      "label": "Done"
+    },
+    {
+      "id": "result",
+      "direction": "output",
+      "kind": "data",
+      "dataType": "Embed",
+      "label": "Embed"
+    }
+  ],
+  "properties": [
+    {
+      "id": "fieldName",
+      "type": "text",
+      "label": "Field Name",
+      "required": true
+    },
+    {
+      "id": "fieldValue",
+      "type": "text",
+      "label": "Field Value",
+      "required": true
+    }
+  ],
+  "supportedContexts": ["guild", "dm", "slash_command"]
+}

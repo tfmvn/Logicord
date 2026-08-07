@@ -1,0 +1,37 @@
+{
+  "$schema": "https://logicord.tfm4n.me/schemas/node-definition.json",
+  "id": "utility:current_date",
+  "version": "1.0.0",
+  "metadata": {
+    "title": "Current Date",
+    "category": "Utility",
+    "description": "Returns the current date and time as an ISO 8601 string.",
+    "icon": "calendar",
+    "color": "#6B7280",
+    "tags": ["utility", "date", "time", "now", "datetime", "iso"],
+    "searchKeywords": ["current date", "datetime", "now", "today", "iso"]
+  },
+  "ports": [
+    {
+      "id": "execute",
+      "direction": "input",
+      "kind": "execution",
+      "label": "Execute"
+    },
+    {
+      "id": "done",
+      "direction": "output",
+      "kind": "execution",
+      "label": "Done"
+    },
+    {
+      "id": "result",
+      "direction": "output",
+      "kind": "data",
+      "dataType": "DateTime",
+      "label": "Result"
+    }
+  ],
+  "properties": [],
+  "supportedContexts": ["guild", "dm", "slash_command"]
+}

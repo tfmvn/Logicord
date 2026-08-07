@@ -1,0 +1,42 @@
+{
+  "$schema": "https://logicord.tfm4n.me/schemas/node-definition.json",
+  "id": "logic:sequence",
+  "version": "1.0.0",
+  "metadata": {
+    "title": "Sequence",
+    "category": "Logic",
+    "description": "Passes execution flow through a sequence of output ports. Each 'then' output fires in order, allowing a single trigger to drive a linear chain of nodes.",
+    "icon": "list",
+    "color": "#F59E0B",
+    "tags": ["logic", "sequence", "flow", "order"],
+    "searchKeywords": ["sequence", "flow", "order", "step", "chain"]
+  },
+  "ports": [
+    {
+      "id": "execute",
+      "direction": "input",
+      "kind": "execution",
+      "label": "Execute"
+    },
+    {
+      "id": "then1",
+      "direction": "output",
+      "kind": "execution",
+      "label": "Then 1"
+    },
+    {
+      "id": "then2",
+      "direction": "output",
+      "kind": "execution",
+      "label": "Then 2"
+    },
+    {
+      "id": "then3",
+      "direction": "output",
+      "kind": "execution",
+      "label": "Then 3"
+    }
+  ],
+  "properties": [],
+  "supportedContexts": ["guild", "dm", "slash_command"]
+}

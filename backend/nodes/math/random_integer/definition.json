@@ -1,0 +1,50 @@
+{
+  "$schema": "https://logicord.tfm4n.me/schemas/node-definition.json",
+  "id": "math:random_integer",
+  "version": "1.0.0",
+  "metadata": {
+    "title": "Random Integer",
+    "category": "Math",
+    "description": "Generates a random integer between the configured minimum and maximum (inclusive).",
+    "icon": "dice",
+    "color": "#3B82F6",
+    "tags": ["math", "random", "integer", "dice", "chance"],
+    "searchKeywords": ["random", "integer", "randint", "chance", "dice"]
+  },
+  "ports": [
+    {
+      "id": "execute",
+      "direction": "input",
+      "kind": "execution",
+      "label": "Execute"
+    },
+    {
+      "id": "done",
+      "direction": "output",
+      "kind": "execution",
+      "label": "Done"
+    },
+    {
+      "id": "result",
+      "direction": "output",
+      "kind": "data",
+      "dataType": "Integer",
+      "label": "Result"
+    }
+  ],
+  "properties": [
+    {
+      "id": "min",
+      "type": "integer",
+      "label": "Min",
+      "defaultValue": 0
+    },
+    {
+      "id": "max",
+      "type": "integer",
+      "label": "Max",
+      "defaultValue": 100
+    }
+  ],
+  "supportedContexts": ["guild", "dm", "slash_command"]
+}

@@ -1,7 +1,7 @@
 def execute(context):
     values = context.current_node["values"]
 
-    channel = "2387482937498234" #channel id
+    channel = context.data.get("channel")
     content = values["content"]
 
     if channel is None:

@@ -1,0 +1,51 @@
+{
+  "$schema": "https://logicord.tfm4n.me/schemas/node-definition.json",
+  "id": "lists:sort",
+  "version": "1.0.0",
+  "metadata": {
+    "title": "Sort",
+    "category": "Lists",
+    "description": "Sorts a list in ascending order. Optionally sort in descending order.",
+    "icon": "sort-asc",
+    "color": "#8B5CF6",
+    "tags": ["list", "sort", "order", "ascending", "array"],
+    "searchKeywords": ["sort", "order", "ascending", "descending", "arrange"]
+  },
+  "ports": [
+    {
+      "id": "execute",
+      "direction": "input",
+      "kind": "execution",
+      "label": "Execute"
+    },
+    {
+      "id": "list",
+      "direction": "input",
+      "kind": "data",
+      "dataType": "Array",
+      "label": "List"
+    },
+    {
+      "id": "done",
+      "direction": "output",
+      "kind": "execution",
+      "label": "Done"
+    },
+    {
+      "id": "result",
+      "direction": "output",
+      "kind": "data",
+      "dataType": "Array",
+      "label": "Result"
+    }
+  ],
+  "properties": [
+    {
+      "id": "reverse",
+      "type": "boolean",
+      "label": "Descending",
+      "defaultValue": false
+    }
+  ],
+  "supportedContexts": ["guild", "dm", "slash_command"]
+}

@@ -1,0 +1,57 @@
+{
+  "$schema": "https://logicord.tfm4n.me/schemas/node-definition.json",
+  "id": "strings:replace",
+  "version": "1.0.0",
+  "metadata": {
+    "title": "Replace",
+    "category": "Strings",
+    "description": "Replaces all occurrences of a substring within a string.",
+    "icon": "replace",
+    "color": "#EC4899",
+    "tags": ["string", "replace", "substitute", "search", "find"],
+    "searchKeywords": ["replace", "substitute", "search", "find", "swap"]
+  },
+  "ports": [
+    {
+      "id": "execute",
+      "direction": "input",
+      "kind": "execution",
+      "label": "Execute"
+    },
+    {
+      "id": "value",
+      "direction": "input",
+      "kind": "data",
+      "dataType": "String",
+      "label": "Value"
+    },
+    {
+      "id": "done",
+      "direction": "output",
+      "kind": "execution",
+      "label": "Done"
+    },
+    {
+      "id": "result",
+      "direction": "output",
+      "kind": "data",
+      "dataType": "String",
+      "label": "Result"
+    }
+  ],
+  "properties": [
+    {
+      "id": "find",
+      "type": "text",
+      "label": "Find",
+      "defaultValue": ""
+    },
+    {
+      "id": "replacement",
+      "type": "text",
+      "label": "Replacement",
+      "defaultValue": ""
+    }
+  ],
+  "supportedContexts": ["guild", "dm", "slash_command"]
+}

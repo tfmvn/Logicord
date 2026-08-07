@@ -1,0 +1,58 @@
+{
+  "$schema": "https://logicord.tfm4n.me/schemas/node-definition.json",
+  "id": "lists:pop",
+  "version": "1.0.0",
+  "metadata": {
+    "title": "Pop",
+    "category": "Lists",
+    "description": "Removes and returns an item at a specified index from a list. Defaults to the last item.",
+    "icon": "package",
+    "color": "#8B5CF6",
+    "tags": ["list", "pop", "remove", "array", "extract", "index"],
+    "searchKeywords": ["pop", "extract", "remove at", "array", "list"]
+  },
+  "ports": [
+    {
+      "id": "execute",
+      "direction": "input",
+      "kind": "execution",
+      "label": "Execute"
+    },
+    {
+      "id": "list",
+      "direction": "input",
+      "kind": "data",
+      "dataType": "Array",
+      "label": "List"
+    },
+    {
+      "id": "index",
+      "direction": "input",
+      "kind": "data",
+      "dataType": "Integer",
+      "label": "Index"
+    },
+    {
+      "id": "done",
+      "direction": "output",
+      "kind": "execution",
+      "label": "Done"
+    },
+    {
+      "id": "item",
+      "direction": "output",
+      "kind": "data",
+      "dataType": "Any",
+      "label": "Item"
+    },
+    {
+      "id": "result",
+      "direction": "output",
+      "kind": "data",
+      "dataType": "Array",
+      "label": "Result"
+    }
+  ],
+  "properties": [],
+  "supportedContexts": ["guild", "dm", "slash_command"]
+}

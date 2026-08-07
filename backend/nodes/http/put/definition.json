@@ -1,0 +1,66 @@
+{
+  "$schema": "https://logicord.tfm4n.me/schemas/node-definition.json",
+  "id": "http:put",
+  "version": "1.0.0",
+  "metadata": {
+    "title": "PUT",
+    "category": "HTTP",
+    "description": "Makes an HTTP PUT request and returns the response.",
+    "icon": "edit",
+    "color": "#F97316",
+    "tags": ["http", "put", "request", "update", "api", "rest", "replace"],
+    "searchKeywords": ["put", "request", "update", "http", "api", "rest", "url"]
+  },
+  "ports": [
+    {
+      "id": "execute",
+      "direction": "input",
+      "kind": "execution",
+      "label": "Execute"
+    },
+    {
+      "id": "headers",
+      "direction": "input",
+      "kind": "data",
+      "dataType": "Object",
+      "label": "Headers"
+    },
+    {
+      "id": "body",
+      "direction": "input",
+      "kind": "data",
+      "dataType": "Any",
+      "label": "Body"
+    },
+    {
+      "id": "done",
+      "direction": "output",
+      "kind": "execution",
+      "label": "Done"
+    },
+    {
+      "id": "result",
+      "direction": "output",
+      "kind": "data",
+      "dataType": "Any",
+      "label": "Response Body"
+    },
+    {
+      "id": "statusCode",
+      "direction": "output",
+      "kind": "data",
+      "dataType": "Integer",
+      "label": "Status Code"
+    }
+  ],
+  "properties": [
+    {
+      "id": "url",
+      "type": "text",
+      "label": "URL",
+      "placeholder": "https://api.example.com/...",
+      "required": true
+    }
+  ],
+  "supportedContexts": ["guild", "dm", "slash_command"]
+}

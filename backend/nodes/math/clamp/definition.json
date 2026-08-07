@@ -1,0 +1,58 @@
+{
+  "$schema": "https://logicord.tfm4n.me/schemas/node-definition.json",
+  "id": "math:clamp",
+  "version": "1.0.0",
+  "metadata": {
+    "title": "Clamp",
+    "category": "Math",
+    "description": "Constrains a value between a minimum and maximum range.",
+    "icon": "pin",
+    "color": "#3B82F6",
+    "tags": ["math", "clamp", "constrain", "limit", "range", "bound"],
+    "searchKeywords": ["clamp", "limit", "constrain", "bound", "range"]
+  },
+  "ports": [
+    {
+      "id": "execute",
+      "direction": "input",
+      "kind": "execution",
+      "label": "Execute"
+    },
+    {
+      "id": "value",
+      "direction": "input",
+      "kind": "data",
+      "dataType": "Float",
+      "label": "Value"
+    },
+    {
+      "id": "min",
+      "direction": "input",
+      "kind": "data",
+      "dataType": "Float",
+      "label": "Min"
+    },
+    {
+      "id": "max",
+      "direction": "input",
+      "kind": "data",
+      "dataType": "Float",
+      "label": "Max"
+    },
+    {
+      "id": "done",
+      "direction": "output",
+      "kind": "execution",
+      "label": "Done"
+    },
+    {
+      "id": "result",
+      "direction": "output",
+      "kind": "data",
+      "dataType": "Float",
+      "label": "Result"
+    }
+  ],
+  "properties": [],
+  "supportedContexts": ["guild", "dm", "slash_command"]
+}

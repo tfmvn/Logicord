@@ -1,0 +1,51 @@
+{
+  "$schema": "https://logicord.tfm4n.me/schemas/node-definition.json",
+  "id": "boolean:and",
+  "version": "1.0.0",
+  "metadata": {
+    "title": "AND",
+    "category": "Boolean",
+    "description": "Returns true if both inputs are true.",
+    "icon": "git-merge",
+    "color": "#14B8A8",
+    "tags": ["boolean", "logic", "and", "conjunction"],
+    "searchKeywords": ["and", "conjunction", "logical", "both", "all"]
+  },
+  "ports": [
+    {
+      "id": "execute",
+      "direction": "input",
+      "kind": "execution",
+      "label": "Execute"
+    },
+    {
+      "id": "a",
+      "direction": "input",
+      "kind": "data",
+      "dataType": "Boolean",
+      "label": "A"
+    },
+    {
+      "id": "b",
+      "direction": "input",
+      "kind": "data",
+      "dataType": "Boolean",
+      "label": "B"
+    },
+    {
+      "id": "done",
+      "direction": "output",
+      "kind": "execution",
+      "label": "Done"
+    },
+    {
+      "id": "result",
+      "direction": "output",
+      "kind": "data",
+      "dataType": "Boolean",
+      "label": "Result"
+    }
+  ],
+  "properties": [],
+  "supportedContexts": ["guild", "dm", "slash_command"]
+}

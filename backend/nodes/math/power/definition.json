@@ -1,0 +1,51 @@
+{
+  "$schema": "https://logicord.tfm4n.me/schemas/node-definition.json",
+  "id": "math:power",
+  "version": "1.0.0",
+  "metadata": {
+    "title": "Power",
+    "category": "Math",
+    "description": "Returns base raised to the power of exponent: base ^ exponent.",
+    "icon": "superscript",
+    "color": "#3B82F6",
+    "tags": ["math", "power", "exponent", "exponentiation", "arithmetic"],
+    "searchKeywords": ["power", "exponent", "raise", "exponentiation"]
+  },
+  "ports": [
+    {
+      "id": "execute",
+      "direction": "input",
+      "kind": "execution",
+      "label": "Execute"
+    },
+    {
+      "id": "base",
+      "direction": "input",
+      "kind": "data",
+      "dataType": "Float",
+      "label": "Base"
+    },
+    {
+      "id": "exponent",
+      "direction": "input",
+      "kind": "data",
+      "dataType": "Float",
+      "label": "Exponent"
+    },
+    {
+      "id": "done",
+      "direction": "output",
+      "kind": "execution",
+      "label": "Done"
+    },
+    {
+      "id": "result",
+      "direction": "output",
+      "kind": "data",
+      "dataType": "Float",
+      "label": "Result"
+    }
+  ],
+  "properties": [],
+  "supportedContexts": ["guild", "dm", "slash_command"]
+}

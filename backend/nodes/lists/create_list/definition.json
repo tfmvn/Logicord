@@ -1,0 +1,44 @@
+{
+  "$schema": "https://logicord.tfm4n.me/schemas/node-definition.json",
+  "id": "lists:create_list",
+  "version": "1.0.0",
+  "metadata": {
+    "title": "Create List",
+    "category": "Lists",
+    "description": "Creates a new list. If an initial list is configured, it will be used; otherwise an empty list is created.",
+    "icon": "layers",
+    "color": "#8B5CF6",
+    "tags": ["list", "create", "array", "new", "empty"],
+    "searchKeywords": ["create list", "new list", "array", "empty list", "init"]
+  },
+  "ports": [
+    {
+      "id": "execute",
+      "direction": "input",
+      "kind": "execution",
+      "label": "Execute"
+    },
+    {
+      "id": "done",
+      "direction": "output",
+      "kind": "execution",
+      "label": "Done"
+    },
+    {
+      "id": "result",
+      "direction": "output",
+      "kind": "data",
+      "dataType": "Array",
+      "label": "Result"
+    }
+  ],
+  "properties": [
+    {
+      "id": "items",
+      "type": "json_editor",
+      "label": "Initial Items",
+      "defaultValue": []
+    }
+  ],
+  "supportedContexts": ["guild", "dm", "slash_command"]
+}

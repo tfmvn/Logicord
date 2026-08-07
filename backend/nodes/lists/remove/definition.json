@@ -1,0 +1,51 @@
+{
+  "$schema": "https://logicord.tfm4n.me/schemas/node-definition.json",
+  "id": "lists:remove",
+  "version": "1.0.0",
+  "metadata": {
+    "title": "Remove",
+    "category": "Lists",
+    "description": "Removes the first occurrence of an item from a list.",
+    "icon": "trash-2",
+    "color": "#8B5CF6",
+    "tags": ["list", "remove", "delete", "array", "pop"],
+    "searchKeywords": ["remove", "delete", "drop", "array", "list"]
+  },
+  "ports": [
+    {
+      "id": "execute",
+      "direction": "input",
+      "kind": "execution",
+      "label": "Execute"
+    },
+    {
+      "id": "list",
+      "direction": "input",
+      "kind": "data",
+      "dataType": "Array",
+      "label": "List"
+    },
+    {
+      "id": "item",
+      "direction": "input",
+      "kind": "data",
+      "dataType": "Any",
+      "label": "Item"
+    },
+    {
+      "id": "done",
+      "direction": "output",
+      "kind": "execution",
+      "label": "Done"
+    },
+    {
+      "id": "result",
+      "direction": "output",
+      "kind": "data",
+      "dataType": "Array",
+      "label": "Result"
+    }
+  ],
+  "properties": [],
+  "supportedContexts": ["guild", "dm", "slash_command"]
+}

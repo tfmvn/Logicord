@@ -1,0 +1,44 @@
+{
+  "$schema": "https://logicord.tfm4n.me/schemas/node-definition.json",
+  "id": "discord:delete_message",
+  "version": "1.0.0",
+  "metadata": {
+    "title": "Delete Message",
+    "category": "Discord",
+    "description": "Deletes a message from a channel.",
+    "icon": "trash-2",
+    "color": "#5865F2",
+    "tags": ["discord", "message", "delete", "remove", "purge"],
+    "searchKeywords": ["delete message", "remove message", "purge", "trash"]
+  },
+  "ports": [
+    {
+      "id": "execute",
+      "direction": "input",
+      "kind": "execution",
+      "label": "Execute"
+    },
+    {
+      "id": "message",
+      "direction": "input",
+      "kind": "data",
+      "dataType": "Message",
+      "label": "Message"
+    },
+    {
+      "id": "done",
+      "direction": "output",
+      "kind": "execution",
+      "label": "Done"
+    },
+    {
+      "id": "result",
+      "direction": "output",
+      "kind": "data",
+      "dataType": "Boolean",
+      "label": "Result"
+    }
+  ],
+  "properties": [],
+  "supportedContexts": ["guild", "dm", "slash_command"]
+}

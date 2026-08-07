@@ -1,0 +1,51 @@
+{
+  "$schema": "https://logicord.tfm4n.me/schemas/node-definition.json",
+  "id": "strings:split",
+  "version": "1.0.0",
+  "metadata": {
+    "title": "Split",
+    "category": "Strings",
+    "description": "Splits a string into a list of substrings using a separator.",
+    "icon": "git-merge",
+    "color": "#EC4899",
+    "tags": ["string", "split", "explode", "tokenize", "separator"],
+    "searchKeywords": ["split", "explode", "tokenize", "separator", "delimiter"]
+  },
+  "ports": [
+    {
+      "id": "execute",
+      "direction": "input",
+      "kind": "execution",
+      "label": "Execute"
+    },
+    {
+      "id": "value",
+      "direction": "input",
+      "kind": "data",
+      "dataType": "String",
+      "label": "Value"
+    },
+    {
+      "id": "done",
+      "direction": "output",
+      "kind": "execution",
+      "label": "Done"
+    },
+    {
+      "id": "result",
+      "direction": "output",
+      "kind": "data",
+      "dataType": "Array",
+      "label": "Result"
+    }
+  ],
+  "properties": [
+    {
+      "id": "separator",
+      "type": "text",
+      "label": "Separator",
+      "defaultValue": ","
+    }
+  ],
+  "supportedContexts": ["guild", "dm", "slash_command"]
+}

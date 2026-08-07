@@ -1,0 +1,51 @@
+{
+  "$schema": "https://logicord.tfm4n.me/schemas/node-definition.json",
+  "id": "discord:edit_message",
+  "version": "1.0.0",
+  "metadata": {
+    "title": "Edit Message",
+    "category": "Discord",
+    "description": "Edits the content of an existing message.",
+    "icon": "edit-2",
+    "color": "#5865F2",
+    "tags": ["discord", "message", "edit", "update", "modify"],
+    "searchKeywords": ["edit message", "update message", "modify", "change"]
+  },
+  "ports": [
+    {
+      "id": "execute",
+      "direction": "input",
+      "kind": "execution",
+      "label": "Execute"
+    },
+    {
+      "id": "message",
+      "direction": "input",
+      "kind": "data",
+      "dataType": "Message",
+      "label": "Message"
+    },
+    {
+      "id": "content",
+      "direction": "input",
+      "kind": "data",
+      "dataType": "String",
+      "label": "Content"
+    },
+    {
+      "id": "done",
+      "direction": "output",
+      "kind": "execution",
+      "label": "Done"
+    },
+    {
+      "id": "result",
+      "direction": "output",
+      "kind": "data",
+      "dataType": "Message",
+      "label": "Result"
+    }
+  ],
+  "properties": [],
+  "supportedContexts": ["guild", "dm", "slash_command"]
+}

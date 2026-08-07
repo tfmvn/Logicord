@@ -1,0 +1,51 @@
+{
+  "$schema": "https://logicord.tfm4n.me/schemas/node-definition.json",
+  "id": "discord:get_member",
+  "version": "1.0.0",
+  "metadata": {
+    "title": "Get Member",
+    "category": "Discord",
+    "description": "Fetches a guild member by user ID.",
+    "icon": "user",
+    "color": "#5865F2",
+    "tags": ["discord", "member", "user", "fetch", "get", "guild"],
+    "searchKeywords": ["get member", "fetch member", "lookup", "user ID"]
+  },
+  "ports": [
+    {
+      "id": "execute",
+      "direction": "input",
+      "kind": "execution",
+      "label": "Execute"
+    },
+    {
+      "id": "guild",
+      "direction": "input",
+      "kind": "data",
+      "dataType": "Guild",
+      "label": "Guild"
+    },
+    {
+      "id": "done",
+      "direction": "output",
+      "kind": "execution",
+      "label": "Done"
+    },
+    {
+      "id": "result",
+      "direction": "output",
+      "kind": "data",
+      "dataType": "Member",
+      "label": "Result"
+    }
+  ],
+  "properties": [
+    {
+      "id": "userId",
+      "type": "text",
+      "label": "User ID",
+      "required": true
+    }
+  ],
+  "supportedContexts": ["guild", "dm", "slash_command"]
+}

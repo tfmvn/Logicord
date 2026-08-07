@@ -1,0 +1,43 @@
+{
+  "$schema": "https://logicord.tfm4n.me/schemas/node-definition.json",
+  "id": "logic:while",
+  "version": "1.0.0",
+  "metadata": {
+    "title": "While",
+    "category": "Logic",
+    "description": "Repeats a sub-flow while a boolean condition is true. Fires the 'Loop' output when the condition holds and the 'Completed' output when it does not.",
+    "icon": "rotate-ccw",
+    "color": "#F59E0B",
+    "tags": ["logic", "loop", "while", "condition"],
+    "searchKeywords": ["while", "loop", "repeat", "iterate", "condition"]
+  },
+  "ports": [
+    {
+      "id": "execute",
+      "direction": "input",
+      "kind": "execution",
+      "label": "Execute"
+    },
+    {
+      "id": "condition",
+      "direction": "input",
+      "kind": "data",
+      "dataType": "Boolean",
+      "label": "Condition"
+    },
+    {
+      "id": "loop",
+      "direction": "output",
+      "kind": "execution",
+      "label": "Loop"
+    },
+    {
+      "id": "completed",
+      "direction": "output",
+      "kind": "execution",
+      "label": "Completed"
+    }
+  ],
+  "properties": [],
+  "supportedContexts": ["guild", "dm", "slash_command"]
+}

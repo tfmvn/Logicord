@@ -1,0 +1,57 @@
+{
+  "$schema": "https://logicord.tfm4n.me/schemas/node-definition.json",
+  "id": "discord:create_role",
+  "version": "1.0.0",
+  "metadata": {
+    "title": "Create Role",
+    "category": "Discord",
+    "description": "Creates a new role in a guild.",
+    "icon": "tag",
+    "color": "#5865F2",
+    "tags": ["discord", "role", "create", "new", "guild"],
+    "searchKeywords": ["create role", "new role", "add role", "role"]
+  },
+  "ports": [
+    {
+      "id": "execute",
+      "direction": "input",
+      "kind": "execution",
+      "label": "Execute"
+    },
+    {
+      "id": "guild",
+      "direction": "input",
+      "kind": "data",
+      "dataType": "Guild",
+      "label": "Guild"
+    },
+    {
+      "id": "done",
+      "direction": "output",
+      "kind": "execution",
+      "label": "Done"
+    },
+    {
+      "id": "result",
+      "direction": "output",
+      "kind": "data",
+      "dataType": "Role",
+      "label": "Result"
+    }
+  ],
+  "properties": [
+    {
+      "id": "name",
+      "type": "text",
+      "label": "Name",
+      "required": true
+    },
+    {
+      "id": "color",
+      "type": "color_picker",
+      "label": "Color",
+      "defaultValue": "#FFFFFF"
+    }
+  ],
+  "supportedContexts": ["guild", "dm", "slash_command"]
+}

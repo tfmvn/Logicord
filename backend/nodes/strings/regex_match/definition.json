@@ -1,0 +1,51 @@
+{
+  "$schema": "https://logicord.tfm4n.me/schemas/node-definition.json",
+  "id": "strings:regex_match",
+  "version": "1.0.0",
+  "metadata": {
+    "title": "Regex Match",
+    "category": "Strings",
+    "description": "Tests whether a string matches a regular expression pattern.",
+    "icon": "filter",
+    "color": "#EC4899",
+    "tags": ["string", "regex", "pattern", "match", "regularexpression"],
+    "searchKeywords": ["regex", "pattern", "match", "test", "search"]
+  },
+  "ports": [
+    {
+      "id": "execute",
+      "direction": "input",
+      "kind": "execution",
+      "label": "Execute"
+    },
+    {
+      "id": "value",
+      "direction": "input",
+      "kind": "data",
+      "dataType": "String",
+      "label": "Value"
+    },
+    {
+      "id": "done",
+      "direction": "output",
+      "kind": "execution",
+      "label": "Done"
+    },
+    {
+      "id": "result",
+      "direction": "output",
+      "kind": "data",
+      "dataType": "Boolean",
+      "label": "Result"
+    }
+  ],
+  "properties": [
+    {
+      "id": "pattern",
+      "type": "text",
+      "label": "Pattern",
+      "defaultValue": ""
+    }
+  ],
+  "supportedContexts": ["guild", "dm", "slash_command"]
+}

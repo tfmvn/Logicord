@@ -38,6 +38,13 @@
       "kind": "data",
       "dataType": "Channel",
       "label": "Channel"
+    },
+    {
+      "id": "content",
+      "direction": "output",
+      "kind": "data",
+      "dataType": "String",
+      "label": "Content"
     }
   ],
   "properties": [

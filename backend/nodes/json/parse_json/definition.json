@@ -1,0 +1,44 @@
+{
+  "$schema": "https://logicord.tfm4n.me/schemas/node-definition.json",
+  "id": "json:parse_json",
+  "version": "1.0.0",
+  "metadata": {
+    "title": "Parse JSON",
+    "category": "JSON",
+    "description": "Parses a JSON string into a JavaScript object/array.",
+    "icon": "code",
+    "color": "#6366F1",
+    "tags": ["json", "parse", "decode", "string", "object"],
+    "searchKeywords": ["parse json", "decode", "json", "stringify", "object"]
+  },
+  "ports": [
+    {
+      "id": "execute",
+      "direction": "input",
+      "kind": "execution",
+      "label": "Execute"
+    },
+    {
+      "id": "value",
+      "direction": "input",
+      "kind": "data",
+      "dataType": "String",
+      "label": "JSON String"
+    },
+    {
+      "id": "done",
+      "direction": "output",
+      "kind": "execution",
+      "label": "Done"
+    },
+    {
+      "id": "result",
+      "direction": "output",
+      "kind": "data",
+      "dataType": "Object",
+      "label": "Result"
+    }
+  ],
+  "properties": [],
+  "supportedContexts": ["guild", "dm", "slash_command"]
+}

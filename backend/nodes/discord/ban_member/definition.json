@@ -1,0 +1,58 @@
+{
+  "$schema": "https://logicord.tfm4n.me/schemas/node-definition.json",
+  "id": "discord:ban_member",
+  "version": "1.0.0",
+  "metadata": {
+    "title": "Ban Member",
+    "category": "Discord",
+    "description": "Bans a member from a guild.",
+    "icon": "x-octagon",
+    "color": "#5865F2",
+    "tags": ["discord", "ban", "member", "guild", "kick", "remove"],
+    "searchKeywords": ["ban", "ban member", "ban user", "permanently remove"]
+  },
+  "ports": [
+    {
+      "id": "execute",
+      "direction": "input",
+      "kind": "execution",
+      "label": "Execute"
+    },
+    {
+      "id": "member",
+      "direction": "input",
+      "kind": "data",
+      "dataType": "Member",
+      "label": "Member"
+    },
+    {
+      "id": "done",
+      "direction": "output",
+      "kind": "execution",
+      "label": "Done"
+    },
+    {
+      "id": "result",
+      "direction": "output",
+      "kind": "data",
+      "dataType": "Boolean",
+      "label": "Result"
+    }
+  ],
+  "properties": [
+    {
+      "id": "reason",
+      "type": "text",
+      "label": "Reason",
+      "placeholder": "Optional ban reason..."
+    },
+    {
+      "id": "deleteMessageDays",
+      "type": "integer",
+      "label": "Delete Message Days",
+      "defaultValue": 0,
+      "description": "Number of days of messages to delete (0-7)."
+    }
+  ],
+  "supportedContexts": ["guild"]
+}

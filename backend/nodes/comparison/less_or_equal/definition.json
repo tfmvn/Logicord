@@ -1,0 +1,51 @@
+{
+  "$schema": "https://logicord.tfm4n.me/schemas/node-definition.json",
+  "id": "comparison:less_or_equal",
+  "version": "1.0.0",
+  "metadata": {
+    "title": "Less Or Equal",
+    "category": "Comparison",
+    "description": "Returns true if value A is less than or equal to value B.",
+    "icon": "corner-down-right",
+    "color": "#EF4444",
+    "tags": ["comparison", "less or equal", "lte", "le", "at most"],
+    "searchKeywords": ["less or equal", "lte", "at most", "le", "compare"]
+  },
+  "ports": [
+    {
+      "id": "execute",
+      "direction": "input",
+      "kind": "execution",
+      "label": "Execute"
+    },
+    {
+      "id": "a",
+      "direction": "input",
+      "kind": "data",
+      "dataType": "Float",
+      "label": "A"
+    },
+    {
+      "id": "b",
+      "direction": "input",
+      "kind": "data",
+      "dataType": "Float",
+      "label": "B"
+    },
+    {
+      "id": "done",
+      "direction": "output",
+      "kind": "execution",
+      "label": "Done"
+    },
+    {
+      "id": "result",
+      "direction": "output",
+      "kind": "data",
+      "dataType": "Boolean",
+      "label": "Result"
+    }
+  ],
+  "properties": [],
+  "supportedContexts": ["guild", "dm", "slash_command"]
+}

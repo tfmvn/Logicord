@@ -1,0 +1,51 @@
+{
+  "$schema": "https://logicord.tfm4n.me/schemas/node-definition.json",
+  "id": "lists:contains",
+  "version": "1.0.0",
+  "metadata": {
+    "title": "Contains",
+    "category": "Lists",
+    "description": "Checks whether a list contains a given value.",
+    "icon": "search",
+    "color": "#8B5CF6",
+    "tags": ["list", "contains", "find", "search", "array", "in"],
+    "searchKeywords": ["contains", "find", "search", "includes", "has"]
+  },
+  "ports": [
+    {
+      "id": "execute",
+      "direction": "input",
+      "kind": "execution",
+      "label": "Execute"
+    },
+    {
+      "id": "list",
+      "direction": "input",
+      "kind": "data",
+      "dataType": "Array",
+      "label": "List"
+    },
+    {
+      "id": "item",
+      "direction": "input",
+      "kind": "data",
+      "dataType": "Any",
+      "label": "Item"
+    },
+    {
+      "id": "done",
+      "direction": "output",
+      "kind": "execution",
+      "label": "Done"
+    },
+    {
+      "id": "result",
+      "direction": "output",
+      "kind": "data",
+      "dataType": "Boolean",
+      "label": "Result"
+    }
+  ],
+  "properties": [],
+  "supportedContexts": ["guild", "dm", "slash_command"]
+}

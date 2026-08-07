@@ -1,0 +1,51 @@
+{
+  "$schema": "https://logicord.tfm4n.me/schemas/node-definition.json",
+  "id": "discord:get_message",
+  "version": "1.0.0",
+  "metadata": {
+    "title": "Get Message",
+    "category": "Discord",
+    "description": "Fetches a message from a channel by its ID.",
+    "icon": "file-text",
+    "color": "#5865F2",
+    "tags": ["discord", "message", "fetch", "get", "retrieve"],
+    "searchKeywords": ["get message", "fetch message", "retrieve", "lookup"]
+  },
+  "ports": [
+    {
+      "id": "execute",
+      "direction": "input",
+      "kind": "execution",
+      "label": "Execute"
+    },
+    {
+      "id": "channel",
+      "direction": "input",
+      "kind": "data",
+      "dataType": "Channel",
+      "label": "Channel"
+    },
+    {
+      "id": "done",
+      "direction": "output",
+      "kind": "execution",
+      "label": "Done"
+    },
+    {
+      "id": "result",
+      "direction": "output",
+      "kind": "data",
+      "dataType": "Message",
+      "label": "Result"
+    }
+  ],
+  "properties": [
+    {
+      "id": "messageId",
+      "type": "text",
+      "label": "Message ID",
+      "required": true
+    }
+  ],
+  "supportedContexts": ["guild", "dm", "slash_command"]
+}

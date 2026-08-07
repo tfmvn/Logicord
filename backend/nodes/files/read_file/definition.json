@@ -1,0 +1,45 @@
+{
+  "$schema": "https://logicord.tfm4n.me/schemas/node-definition.json",
+  "id": "files:read_file",
+  "version": "1.0.0",
+  "metadata": {
+    "title": "Read File",
+    "category": "Files",
+    "description": "Reads the contents of a file and returns it as a string.",
+    "icon": "file-text",
+    "color": "#10B981",
+    "tags": ["file", "read", "load", "contents", "io", "disk"],
+    "searchKeywords": ["read file", "load file", "file contents", "open file", "io"]
+  },
+  "ports": [
+    {
+      "id": "execute",
+      "direction": "input",
+      "kind": "execution",
+      "label": "Execute"
+    },
+    {
+      "id": "done",
+      "direction": "output",
+      "kind": "execution",
+      "label": "Done"
+    },
+    {
+      "id": "result",
+      "direction": "output",
+      "kind": "data",
+      "dataType": "String",
+      "label": "Contents"
+    }
+  ],
+  "properties": [
+    {
+      "id": "path",
+      "type": "text",
+      "label": "File Path",
+      "placeholder": "/path/to/file.txt",
+      "required": true
+    }
+  ],
+  "supportedContexts": ["guild", "dm", "slash_command"]
+}

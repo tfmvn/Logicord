@@ -1,0 +1,51 @@
+{
+  "$schema": "https://logicord.tfm4n.me/schemas/node-definition.json",
+  "id": "math:divide",
+  "version": "1.0.0",
+  "metadata": {
+    "title": "Divide",
+    "category": "Math",
+    "description": "Returns the quotient of two numbers: a / b.",
+    "icon": "divide",
+    "color": "#3B82F6",
+    "tags": ["math", "divide", "division", "arithmetic", "quotient"],
+    "searchKeywords": ["divide", "division", "quotient", "arithmetic"]
+  },
+  "ports": [
+    {
+      "id": "execute",
+      "direction": "input",
+      "kind": "execution",
+      "label": "Execute"
+    },
+    {
+      "id": "a",
+      "direction": "input",
+      "kind": "data",
+      "dataType": "Float",
+      "label": "A"
+    },
+    {
+      "id": "b",
+      "direction": "input",
+      "kind": "data",
+      "dataType": "Float",
+      "label": "B"
+    },
+    {
+      "id": "done",
+      "direction": "output",
+      "kind": "execution",
+      "label": "Done"
+    },
+    {
+      "id": "result",
+      "direction": "output",
+      "kind": "data",
+      "dataType": "Float",
+      "label": "Result"
+    }
+  ],
+  "properties": [],
+  "supportedContexts": ["guild", "dm", "slash_command"]
+}

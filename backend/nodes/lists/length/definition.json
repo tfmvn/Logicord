@@ -1,0 +1,44 @@
+{
+  "$schema": "https://logicord.tfm4n.me/schemas/node-definition.json",
+  "id": "lists:length",
+  "version": "1.0.0",
+  "metadata": {
+    "title": "Length",
+    "category": "Lists",
+    "description": "Returns the number of items in a list.",
+    "icon": "bar-chart-2",
+    "color": "#8B5CF6",
+    "tags": ["list", "length", "count", "size", "array", "items"],
+    "searchKeywords": ["length", "count", "size", "items", "number of"]
+  },
+  "ports": [
+    {
+      "id": "execute",
+      "direction": "input",
+      "kind": "execution",
+      "label": "Execute"
+    },
+    {
+      "id": "list",
+      "direction": "input",
+      "kind": "data",
+      "dataType": "Array",
+      "label": "List"
+    },
+    {
+      "id": "done",
+      "direction": "output",
+      "kind": "execution",
+      "label": "Done"
+    },
+    {
+      "id": "result",
+      "direction": "output",
+      "kind": "data",
+      "dataType": "Integer",
+      "label": "Result"
+    }
+  ],
+  "properties": [],
+  "supportedContexts": ["guild", "dm", "slash_command"]
+}

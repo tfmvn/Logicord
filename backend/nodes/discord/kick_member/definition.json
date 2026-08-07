@@ -1,0 +1,51 @@
+{
+  "$schema": "https://logicord.tfm4n.me/schemas/node-definition.json",
+  "id": "discord:kick_member",
+  "version": "1.0.0",
+  "metadata": {
+    "title": "Kick Member",
+    "category": "Discord",
+    "description": "Kicks a member from a guild.",
+    "icon": "log-out",
+    "color": "#5865F2",
+    "tags": ["discord", "kick", "member", "guild", "remove"],
+    "searchKeywords": ["kick", "remove member", "kick member", "eject"]
+  },
+  "ports": [
+    {
+      "id": "execute",
+      "direction": "input",
+      "kind": "execution",
+      "label": "Execute"
+    },
+    {
+      "id": "member",
+      "direction": "input",
+      "kind": "data",
+      "dataType": "Member",
+      "label": "Member"
+    },
+    {
+      "id": "done",
+      "direction": "output",
+      "kind": "execution",
+      "label": "Done"
+    },
+    {
+      "id": "result",
+      "direction": "output",
+      "kind": "data",
+      "dataType": "Boolean",
+      "label": "Result"
+    }
+  ],
+  "properties": [
+    {
+      "id": "reason",
+      "type": "text",
+      "label": "Reason",
+      "placeholder": "Optional kick reason..."
+    }
+  ],
+  "supportedContexts": ["guild"]
+}

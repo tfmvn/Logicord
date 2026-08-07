@@ -1,0 +1,51 @@
+{
+  "$schema": "https://logicord.tfm4n.me/schemas/node-definition.json",
+  "id": "strings:contains",
+  "version": "1.0.0",
+  "metadata": {
+    "title": "Contains",
+    "category": "Strings",
+    "description": "Checks whether a string contains a given substring.",
+    "icon": "search",
+    "color": "#EC4899",
+    "tags": ["string", "contains", "substring", "find", "in"],
+    "searchKeywords": ["contains", "substring", "find", "includes"]
+  },
+  "ports": [
+    {
+      "id": "execute",
+      "direction": "input",
+      "kind": "execution",
+      "label": "Execute"
+    },
+    {
+      "id": "value",
+      "direction": "input",
+      "kind": "data",
+      "dataType": "String",
+      "label": "Value"
+    },
+    {
+      "id": "substring",
+      "direction": "input",
+      "kind": "data",
+      "dataType": "String",
+      "label": "Substring"
+    },
+    {
+      "id": "done",
+      "direction": "output",
+      "kind": "execution",
+      "label": "Done"
+    },
+    {
+      "id": "result",
+      "direction": "output",
+      "kind": "data",
+      "dataType": "Boolean",
+      "label": "Result"
+    }
+  ],
+  "properties": [],
+  "supportedContexts": ["guild", "dm", "slash_command"]
+}

@@ -1,0 +1,52 @@
+{
+  "$schema": "https://logicord.tfm4n.me/schemas/node-definition.json",
+  "id": "logic:delay",
+  "version": "1.0.0",
+  "metadata": {
+    "title": "Delay",
+    "category": "Logic",
+    "description": "Pauses execution flow for a specified duration before continuing to the next node.",
+    "icon": "clock",
+    "color": "#F59E0B",
+    "tags": ["logic", "delay", "wait", "timing", "pause"],
+    "searchKeywords": ["delay", "wait", "sleep", "pause", "timing", "timer"]
+  },
+  "ports": [
+    {
+      "id": "execute",
+      "direction": "input",
+      "kind": "execution",
+      "label": "Execute"
+    },
+    {
+      "id": "done",
+      "direction": "output",
+      "kind": "execution",
+      "label": "Done"
+    }
+  ],
+  "properties": [
+    {
+      "id": "duration",
+      "label": "Duration",
+      "type": "integer",
+      "description": "How long to wait before continuing execution.",
+      "defaultValue": 1,
+      "required": true
+    },
+    {
+      "id": "unit",
+      "label": "Unit",
+      "type": "dropdown",
+      "description": "The unit of time for the duration.",
+      "options": [
+        {"label": "Milliseconds", "value": "milliseconds"},
+        {"label": "Seconds", "value": "seconds"},
+        {"label": "Minutes", "value": "minutes"},
+        {"label": "Hours", "value": "hours"}
+      ],
+      "defaultValue": "seconds"
+    }
+  ],
+  "supportedContexts": ["guild", "dm", "slash_command"]
+}

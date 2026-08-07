@@ -1,0 +1,44 @@
+{
+  "$schema": "https://logicord.tfm4n.me/schemas/node-definition.json",
+  "id": "strings:capitalize",
+  "version": "1.0.0",
+  "metadata": {
+    "title": "Capitalize",
+    "category": "Strings",
+    "description": "Capitalizes the first character of a string and lowercases the rest.",
+    "icon": "edit-2",
+    "color": "#EC4899",
+    "tags": ["string", "capitalize", "case", "title", "upper"],
+    "searchKeywords": ["capitalize", "capital", "case", "title"]
+  },
+  "ports": [
+    {
+      "id": "execute",
+      "direction": "input",
+      "kind": "execution",
+      "label": "Execute"
+    },
+    {
+      "id": "value",
+      "direction": "input",
+      "kind": "data",
+      "dataType": "String",
+      "label": "Value"
+    },
+    {
+      "id": "done",
+      "direction": "output",
+      "kind": "execution",
+      "label": "Done"
+    },
+    {
+      "id": "result",
+      "direction": "output",
+      "kind": "data",
+      "dataType": "String",
+      "label": "Result"
+    }
+  ],
+  "properties": [],
+  "supportedContexts": ["guild", "dm", "slash_command"]
+}

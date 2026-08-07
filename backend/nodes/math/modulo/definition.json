@@ -1,0 +1,51 @@
+{
+  "$schema": "https://logicord.tfm4n.me/schemas/node-definition.json",
+  "id": "math:modulo",
+  "version": "1.0.0",
+  "metadata": {
+    "title": "Modulo",
+    "category": "Math",
+    "description": "Returns the remainder of a ÷ b.",
+    "icon": "percent",
+    "color": "#3B82F6",
+    "tags": ["math", "modulo", "remainder", "arithmetic", "mod"],
+    "searchKeywords": ["modulo", "remainder", "mod", "arithmetic"]
+  },
+  "ports": [
+    {
+      "id": "execute",
+      "direction": "input",
+      "kind": "execution",
+      "label": "Execute"
+    },
+    {
+      "id": "a",
+      "direction": "input",
+      "kind": "data",
+      "dataType": "Integer",
+      "label": "A"
+    },
+    {
+      "id": "b",
+      "direction": "input",
+      "kind": "data",
+      "dataType": "Integer",
+      "label": "B"
+    },
+    {
+      "id": "done",
+      "direction": "output",
+      "kind": "execution",
+      "label": "Done"
+    },
+    {
+      "id": "result",
+      "direction": "output",
+      "kind": "data",
+      "dataType": "Integer",
+      "label": "Result"
+    }
+  ],
+  "properties": [],
+  "supportedContexts": ["guild", "dm", "slash_command"]
+}

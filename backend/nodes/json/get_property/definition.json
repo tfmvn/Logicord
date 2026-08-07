@@ -1,0 +1,52 @@
+{
+  "$schema": "https://logicord.tfm4n.me/schemas/node-definition.json",
+  "id": "json:get_property",
+  "version": "1.0.0",
+  "metadata": {
+    "title": "Get Property",
+    "category": "JSON",
+    "description": "Retrieves a property value from an object using a dot-separated path (e.g. user.name).",
+    "icon": "key",
+    "color": "#6366F1",
+    "tags": ["json", "get", "property", "path", "traverse", "access"],
+    "searchKeywords": ["get property", "property", "path", "traverse", "access", "lookup"]
+  },
+  "ports": [
+    {
+      "id": "execute",
+      "direction": "input",
+      "kind": "execution",
+      "label": "Execute"
+    },
+    {
+      "id": "object",
+      "direction": "input",
+      "kind": "data",
+      "dataType": "Object",
+      "label": "Object"
+    },
+    {
+      "id": "done",
+      "direction": "output",
+      "kind": "execution",
+      "label": "Done"
+    },
+    {
+      "id": "result",
+      "direction": "output",
+      "kind": "data",
+      "dataType": "Any",
+      "label": "Result"
+    }
+  ],
+  "properties": [
+    {
+      "id": "path",
+      "type": "text",
+      "label": "Property Path",
+      "placeholder": "user.name",
+      "required": true
+    }
+  ],
+  "supportedContexts": ["guild", "dm", "slash_command"]
+}

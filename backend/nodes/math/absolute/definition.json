@@ -1,0 +1,44 @@
+{
+  "$schema": "https://logicord.tfm4n.me/schemas/node-definition.json",
+  "id": "math:absolute",
+  "version": "1.0.0",
+  "metadata": {
+    "title": "Absolute",
+    "category": "Math",
+    "description": "Returns the absolute (non-negative) value of a number.",
+    "icon": "activity",
+    "color": "#3B82F6",
+    "tags": ["math", "absolute", "abs", "value", "distance"],
+    "searchKeywords": ["absolute", "abs", "positive", "modulus"]
+  },
+  "ports": [
+    {
+      "id": "execute",
+      "direction": "input",
+      "kind": "execution",
+      "label": "Execute"
+    },
+    {
+      "id": "value",
+      "direction": "input",
+      "kind": "data",
+      "dataType": "Float",
+      "label": "Value"
+    },
+    {
+      "id": "done",
+      "direction": "output",
+      "kind": "execution",
+      "label": "Done"
+    },
+    {
+      "id": "result",
+      "direction": "output",
+      "kind": "data",
+      "dataType": "Float",
+      "label": "Result"
+    }
+  ],
+  "properties": [],
+  "supportedContexts": ["guild", "dm", "slash_command"]
+}

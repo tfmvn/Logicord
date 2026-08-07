@@ -1,0 +1,44 @@
+{
+  "$schema": "https://logicord.tfm4n.me/schemas/node-definition.json",
+  "id": "discord:get_guild",
+  "version": "1.0.0",
+  "metadata": {
+    "title": "Get Guild",
+    "category": "Discord",
+    "description": "Fetches a Discord guild (server) by its ID.",
+    "icon": "globe",
+    "color": "#5865F2",
+    "tags": ["discord", "guild", "server", "fetch", "get"],
+    "searchKeywords": ["get guild", "fetch guild", "server", "guild ID"]
+  },
+  "ports": [
+    {
+      "id": "execute",
+      "direction": "input",
+      "kind": "execution",
+      "label": "Execute"
+    },
+    {
+      "id": "done",
+      "direction": "output",
+      "kind": "execution",
+      "label": "Done"
+    },
+    {
+      "id": "result",
+      "direction": "output",
+      "kind": "data",
+      "dataType": "Guild",
+      "label": "Result"
+    }
+  ],
+  "properties": [
+    {
+      "id": "guildId",
+      "type": "text",
+      "label": "Guild ID",
+      "required": true
+    }
+  ],
+  "supportedContexts": ["guild", "dm", "slash_command"]
+}

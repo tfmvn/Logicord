@@ -1,0 +1,51 @@
+{
+  "$schema": "https://logicord.tfm4n.me/schemas/node-definition.json",
+  "id": "comparison:greater_than",
+  "version": "1.0.0",
+  "metadata": {
+    "title": "Greater Than",
+    "category": "Comparison",
+    "description": "Returns true if value A is greater than value B.",
+    "icon": "trending-up",
+    "color": "#EF4444",
+    "tags": ["comparison", "greater than", "gt", "more", "larger"],
+    "searchKeywords": ["greater than", "gt", "more than", "larger", "compare"]
+  },
+  "ports": [
+    {
+      "id": "execute",
+      "direction": "input",
+      "kind": "execution",
+      "label": "Execute"
+    },
+    {
+      "id": "a",
+      "direction": "input",
+      "kind": "data",
+      "dataType": "Float",
+      "label": "A"
+    },
+    {
+      "id": "b",
+      "direction": "input",
+      "kind": "data",
+      "dataType": "Float",
+      "label": "B"
+    },
+    {
+      "id": "done",
+      "direction": "output",
+      "kind": "execution",
+      "label": "Done"
+    },
+    {
+      "id": "result",
+      "direction": "output",
+      "kind": "data",
+      "dataType": "Boolean",
+      "label": "Result"
+    }
+  ],
+  "properties": [],
+  "supportedContexts": ["guild", "dm", "slash_command"]
+}

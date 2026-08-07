@@ -1,0 +1,59 @@
+{
+  "$schema": "https://logicord.tfm4n.me/schemas/node-definition.json",
+  "id": "json:set_property",
+  "version": "1.0.0",
+  "metadata": {
+    "title": "Set Property",
+    "category": "JSON",
+    "description": "Sets a property value on an object using a dot-separated path (e.g. user.name).",
+    "icon": "edit-2",
+    "color": "#6366F1",
+    "tags": ["json", "set", "property", "path", "traverse", "modify", "assign"],
+    "searchKeywords": ["set property", "property", "path", "traverse", "modify", "assign"]
+  },
+  "ports": [
+    {
+      "id": "execute",
+      "direction": "input",
+      "kind": "execution",
+      "label": "Execute"
+    },
+    {
+      "id": "object",
+      "direction": "input",
+      "kind": "data",
+      "dataType": "Object",
+      "label": "Object"
+    },
+    {
+      "id": "value",
+      "direction": "input",
+      "kind": "data",
+      "dataType": "Any",
+      "label": "Value"
+    },
+    {
+      "id": "done",
+      "direction": "output",
+      "kind": "execution",
+      "label": "Done"
+    },
+    {
+      "id": "result",
+      "direction": "output",
+      "kind": "data",
+      "dataType": "Object",
+      "label": "Result"
+    }
+  ],
+  "properties": [
+    {
+      "id": "path",
+      "type": "text",
+      "label": "Property Path",
+      "placeholder": "user.name",
+      "required": true
+    }
+  ],
+  "supportedContexts": ["guild", "dm", "slash_command"]
+}

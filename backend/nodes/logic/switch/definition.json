@@ -1,0 +1,81 @@
+{
+  "$schema": "https://logicord.tfm4n.me/schemas/node-definition.json",
+  "id": "logic:switch",
+  "version": "1.0.0",
+  "metadata": {
+    "title": "Switch",
+    "category": "Logic",
+    "description": "Routes execution to one of several case outputs based on a configured value. If no case matches, the default output fires.",
+    "icon": "shuffle",
+    "color": "#F59E0B",
+    "tags": ["logic", "switch", "case", "route", "condition"],
+    "searchKeywords": ["switch", "case", "route", "match", "default", "select"]
+  },
+  "ports": [
+    {
+      "id": "execute",
+      "direction": "input",
+      "kind": "execution",
+      "label": "Execute"
+    },
+    {
+      "id": "case1",
+      "direction": "output",
+      "kind": "execution",
+      "label": "Case 1"
+    },
+    {
+      "id": "case2",
+      "direction": "output",
+      "kind": "execution",
+      "label": "Case 2"
+    },
+    {
+      "id": "case3",
+      "direction": "output",
+      "kind": "execution",
+      "label": "Case 3"
+    },
+    {
+      "id": "default",
+      "direction": "output",
+      "kind": "execution",
+      "label": "Default"
+    }
+  ],
+  "properties": [
+    {
+      "id": "value",
+      "label": "Value",
+      "type": "text",
+      "description": "The value to evaluate against the case values.",
+      "placeholder": "Enter value to match...",
+      "required": true
+    },
+    {
+      "id": "case1_value",
+      "label": "Case 1 Value",
+      "type": "text",
+      "description": "Value that triggers the Case 1 output.",
+      "placeholder": "Value for case 1...",
+      "required": false
+    },
+    {
+      "id": "case2_value",
+      "label": "Case 2 Value",
+      "type": "text",
+      "description": "Value that triggers the Case 2 output.",
+      "placeholder": "Value for case 2...",
+      "required": false
+    },
+    {
+      "id": "case3_value",
+      "label": "Case 3 Value",
+      "type": "text",
+      "description": "Value that triggers the Case 3 output.",
+      "placeholder": "Value for case 3...",
+      "required": false
+    }
+  ],
+  "supportedContexts": ["guild", "dm", "slash_command"]
+}

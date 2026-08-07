@@ -1,0 +1,44 @@
+{
+  "$schema": "https://logicord.tfm4n.me/schemas/node-definition.json",
+  "id": "strings:lowercase",
+  "version": "1.0.0",
+  "metadata": {
+    "title": "Lowercase",
+    "category": "Strings",
+    "description": "Converts all characters in a string to lowercase.",
+    "icon": "italic",
+    "color": "#EC4899",
+    "tags": ["string", "lowercase", "lower", "case"],
+    "searchKeywords": ["lowercase", "lower", "case", "small"]
+  },
+  "ports": [
+    {
+      "id": "execute",
+      "direction": "input",
+      "kind": "execution",
+      "label": "Execute"
+    },
+    {
+      "id": "value",
+      "direction": "input",
+      "kind": "data",
+      "dataType": "String",
+      "label": "Value"
+    },
+    {
+      "id": "done",
+      "direction": "output",
+      "kind": "execution",
+      "label": "Done"
+    },
+    {
+      "id": "result",
+      "direction": "output",
+      "kind": "data",
+      "dataType": "String",
+      "label": "Result"
+    }
+  ],
+  "properties": [],
+  "supportedContexts": ["guild", "dm", "slash_command"]
+}

@@ -1,0 +1,52 @@
+{
+  "$schema": "https://logicord.tfm4n.me/schemas/node-definition.json",
+  "id": "files:append_file",
+  "version": "1.0.0",
+  "metadata": {
+    "title": "Append File",
+    "category": "Files",
+    "description": "Appends content to the end of a file, creating it if it does not exist.",
+    "icon": "plus-square",
+    "color": "#10B981",
+    "tags": ["file", "append", "add", "write", "io", "disk"],
+    "searchKeywords": ["append file", "add to file", "write file", "io"]
+  },
+  "ports": [
+    {
+      "id": "execute",
+      "direction": "input",
+      "kind": "execution",
+      "label": "Execute"
+    },
+    {
+      "id": "content",
+      "direction": "input",
+      "kind": "data",
+      "dataType": "String",
+      "label": "Content"
+    },
+    {
+      "id": "done",
+      "direction": "output",
+      "kind": "execution",
+      "label": "Done"
+    },
+    {
+      "id": "result",
+      "direction": "output",
+      "kind": "data",
+      "dataType": "Boolean",
+      "label": "Success"
+    }
+  ],
+  "properties": [
+    {
+      "id": "path",
+      "type": "text",
+      "label": "File Path",
+      "placeholder": "/path/to/file.txt",
+      "required": true
+    }
+  ],
+  "supportedContexts": ["guild", "dm", "slash_command"]
+}

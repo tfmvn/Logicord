@@ -1,0 +1,50 @@
+{
+  "$schema": "https://logicord.tfm4n.me/schemas/node-definition.json",
+  "id": "math:random_float",
+  "version": "1.0.0",
+  "metadata": {
+    "title": "Random Float",
+    "category": "Math",
+    "description": "Generates a random floating-point number between the configured minimum and maximum.",
+    "icon": "shuffle",
+    "color": "#3B82F6",
+    "tags": ["math", "random", "float", "decimal", "chance"],
+    "searchKeywords": ["random", "float", "decimal", "chance", "uniform"]
+  },
+  "ports": [
+    {
+      "id": "execute",
+      "direction": "input",
+      "kind": "execution",
+      "label": "Execute"
+    },
+    {
+      "id": "done",
+      "direction": "output",
+      "kind": "execution",
+      "label": "Done"
+    },
+    {
+      "id": "result",
+      "direction": "output",
+      "kind": "data",
+      "dataType": "Float",
+      "label": "Result"
+    }
+  ],
+  "properties": [
+    {
+      "id": "min",
+      "type": "float",
+      "label": "Min",
+      "defaultValue": 0.0
+    },
+    {
+      "id": "max",
+      "type": "float",
+      "label": "Max",
+      "defaultValue": 1.0
+    }
+  ],
+  "supportedContexts": ["guild", "dm", "slash_command"]
+}
